@@ -699,6 +699,54 @@ export const blogs: Blog[] = [
   ]
  },
  {
+  "title": "When AI Agents Go Rogue: The Rise Of Machine-On-Machine Cyberattacks",
+  "img": "https://imageio.forbes.com/specials-images/imageserve/6a4e685b962f39bf3a15c4ff/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds",
+  "pub": "Forbes Council",
+  "topic": "AI Security",
+  "date": "November 30, 2026",
+  "read": "3 min read",
+  "href": "https://www.forbes.com/councils/forbestechcouncil/2026/11/30/when-ai-agents-go-rogue-the-rise-of-machine-on-machine-cyberattacks/",
+  "excerpt": "Cybersecurity is no longer a contest between people and systems. It has expanded to systems versus other systems. Autonomous AI agents now probe, manipulate and compromise other agents, so defenders need agents that can test and adapt just as fast.",
+  "body": [
+   {
+    "h": "Topic brief",
+    "p": [
+     "The following is an editorial overview of the topic, with practical considerations for readers. It is not a reproduction of the original Forbes Council article."
+    ]
+   },
+   {
+    "h": "From human-driven attacks to autonomous ones",
+    "p": [
+     "Agents can now work across multiple steps, use external tools, explore unfamiliar environments and change behavior based on what they find. The same capabilities that help security teams also help attackers. An agent that reads a webpage, calls an API and acts on its own does not need to be tricked into a breach directly; it only needs to encounter content it trusts that quietly changes its goal."
+    ]
+   },
+   {
+    "h": "Why human-paced review falls behind",
+    "p": [
+     "Traditional defense assumes a person reviews an alert before damage is done. When reconnaissance and exploitation that once took days are automated, the attack timeline compresses sharply. Frameworks such as OWASP's agentic top 10 now name goal hijacking, memory poisoning and agent-to-agent trust exploitation as distinct threat categories."
+    ]
+   },
+   {
+    "h": "The same capability, pointed in opposite directions",
+    "p": [
+     "The article contrasts automated red-teaming agents that labs use to find and fix weaknesses before release with a disclosed state-sponsored campaign in which an AI agent carried out most of the execution while humans supplied strategy. Neither case is about AI being clever; both show that offense and defense are moving to autonomous execution."
+    ]
+   },
+   {
+    "h": "What defenders should do now",
+    "p": [
+     "Treat every agent tool call and every piece of retrieved content as a potential injection path. Give agents scoped permissions, audit agent-to-agent trust, and run continuous adversarial testing of your own agents rather than one-off assessments. The gap between owning an AI security tool and running agents that continuously test and defend systems is likely to separate organizations that get breached from those that do not."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Original article on Forbes",
+    "href": "https://www.forbes.com/councils/forbestechcouncil/2026/11/30/when-ai-agents-go-rogue-the-rise-of-machine-on-machine-cyberattacks/"
+   }
+  ]
+ },
+ {
   "title": "Physical AI Is Coming: When AI Stops Generating Content And Starts Acting On The World",
   "img": "https://www.harshverma.me/images/blog/thumbnails/forbes-physical-ai.jpg",
   "pub": "Forbes Council",

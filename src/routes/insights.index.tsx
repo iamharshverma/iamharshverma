@@ -28,7 +28,13 @@ function Insights() {
   const topics = ["All", ...Array.from(new Set(insights.map((i) => i.topic)))];
   const [topic, setTopic] = useState("All");
   const [q, setQ] = useState("");
-  const list = useMemo(() => insights.filter((i) => (topic === "All" || i.topic === topic) && (i.title + i.excerpt).toLowerCase().includes(q.toLowerCase())), [topic, q]);
+  const [sort, setSort] = useState<"featured" | "newest" | "oldest">("featured");
+  const list = useMemo(() => {
+    const filtered = insights.filter((i) => (topic === "All" || i.topic === topic) && (i.title + i.excerpt).toLowerCase().includes(q.toLowerCase()));
+    if (sort === "featured") return filtered;
+    const t = (d: string) => Date.parse(d) || 0;
+    return [...filtered].sort((a, b) => (sort === "newest" ? t(b.date) - t(a.date) : t(a.date) - t(b.date)));
+  }, [topic, q, sort]);
   return (
     <>
       <PageHero eyebrow="// writing · research notes" title={<>Insights for the <span className="text-brand-gradient">AI Era.</span></>} intro="Essays on autonomous AI, security and how engineering is changing — published on Forbes and beyond." />
@@ -36,6 +42,11 @@ function Insights() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-60 flex-1"><Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search articles" className="h-11 w-full rounded-full border border-border bg-card pl-10 pr-4 text-sm outline-none focus:border-brand" /></div>
+          <select aria-label="Sort articles" value={sort} onChange={(e) => setSort(e.target.value as "featured" | "newest" | "oldest")} className="h-11 rounded-full border border-border bg-card px-4 text-sm outline-hidden focus:border-brand">
+            <option value="featured">Sort: Featured</option>
+            <option value="newest">Sort: Newest first</option>
+            <option value="oldest">Sort: Oldest first</option>
+          </select>
           {topics.map((t) => <button key={t} onClick={() => setTopic(t)} className={`rounded-full border px-4 py-2 text-sm transition ${topic === t ? "border-transparent bg-brand-gradient text-primary-foreground" : "border-border hover:border-brand"}`}>{t}</button>)}
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
