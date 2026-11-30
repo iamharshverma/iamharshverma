@@ -314,4 +314,4 @@
 - [x] Recommendation cards in the landscape stage view: smaller article text, tiny tag in its own color; verified desktop, phone and themes.
 - [x] Add Google Agents for Impact, IEEE SAC Awards and CITRIS-CDSS judging cards with official links; verified images, desktop/phone layout and five link tests.
 - [x] Optimize article/judging metadata and structured data; verified 37 articles, 37 role records and 203 canonical sitemap pages.
-- [ ] Deliver all search updates and top-of-article source links to GitHub.
+- [x] Deliver all search updates and top-of-article source links to GitHub; verified every repository file matches.
