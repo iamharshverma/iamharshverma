@@ -17,6 +17,7 @@ import { ownerReportedSpeakingMetrics } from "@/data/metrics";
 import { upcomingTalks } from "@/data/upcoming-talks";
 import { speakerProfiles } from "@/data/speaker-profiles";
 import speakerPhoto from "@/assets/harsh-verma-speaker.jpg.asset.json";
+import { judgingAnchor, judgingJsonLd } from "@/lib/content-search";
 
 export const Route = createFileRoute("/speaking")({
   head: () => ({
@@ -26,11 +27,11 @@ export const Route = createFileRoute("/speaking")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Harsh Verma - Speaker & Author | AI Keynote Talks" },
-      { name: "description", content: "Harsh Verma, AI keynote speaker and author. Watch talks at VLink, ACM and UC Berkeley SkyDeck on agentic AI, cybersecurity and trust, and invite him to speak." },
+      { name: "description", content: "Explore Harsh Verma’s AI and cybersecurity keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
       { property: "og:title", content: "Harsh Verma - Speaker & Author | AI Keynote Talks" },
-      { property: "og:description", content: "Harsh Verma, AI keynote speaker and author. Watch talks at VLink, ACM and UC Berkeley SkyDeck on agentic AI, cybersecurity and trust, and invite him to speak." },
+      { property: "og:description", content: "Explore Harsh Verma’s AI and cybersecurity keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
       { name: "twitter:title", content: "Harsh Verma - Speaker & Author | AI Keynote Talks" },
-      { name: "twitter:description", content: "Harsh Verma, AI keynote speaker and author. Watch talks at VLink, ACM and UC Berkeley SkyDeck on agentic AI, cybersecurity and trust, and invite him to speak." },
+      { name: "twitter:description", content: "Explore Harsh Verma’s AI and cybersecurity keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
       { property: "og:image", content: profile.stagePhoto },
       { name: "twitter:image", content: profile.stagePhoto },
     ],
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/speaking")({
             url: keynote.href, author: { "@id": `${SITE_URL}/#person` } },
         })),
       },
-    }) }],
+    }) }, { type: "application/ld+json", children: JSON.stringify(judgingJsonLd(judging)) }],
   }),
   component: Speaking,
 });
@@ -180,14 +181,14 @@ function Speaking() {
       </section>
       <section className="mx-auto max-w-6xl px-6 pb-20"><Reveal><p className="eyebrow">On stage</p><h2 className="mb-8 mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Where Harsh has Spoken</h2></Reveal><StageMap /></section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-20">
+      <section id="judging" className="mx-auto max-w-6xl px-6 pb-20">
         <div className="flex items-end justify-between gap-4">
           <Reveal><p className="eyebrow">Judging & mentorship</p><h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Shaping the Next Builders</h2></Reveal>
           <p className="hidden font-mono text-xs text-muted-foreground md:block">{judging.length} roles</p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(more ? judging : judging.slice(0, 9)).map((j, i) => (
-            <Reveal key={j.title} delay={(i % 9) * 0.03}>
+            <div key={j.title} id={judgingAnchor(j)} className="scroll-mt-24"><Reveal delay={(i % 9) * 0.03}>
               <TiltCard>
                 <div className="aspect-[16/9] overflow-hidden bg-muted"><img src={j.img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
                 <div className="p-5">
@@ -204,7 +205,7 @@ function Speaking() {
                   )}
                 </div>
               </TiltCard>
-            </Reveal>
+            </Reveal></div>
           ))}
         </div>
         {judging.length > 9 && <div className="mt-8 text-center"><button onClick={() => setMore(!more)} className="rounded-full border border-border px-6 py-2.5 text-sm hover:border-brand hover:text-brand">{more ? "Show fewer" : `Show all ${judging.length}`}</button></div>}

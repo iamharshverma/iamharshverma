@@ -5,6 +5,7 @@ import { canonical } from "@/lib/seo";
 import { insights } from "@/data/insights";
 import { PageHero, Reveal } from "@/components/site/Reveal";
 import { Subscribe } from "@/components/site/Subscribe";
+import { insightsJsonLd } from "@/lib/content-search";
 
 export const Route = createFileRoute("/insights/")({
   head: () => ({
@@ -15,11 +16,10 @@ export const Route = createFileRoute("/insights/")({
       { name: "description", content: "Read Harsh Verma’s articles on agentic AI, cybersecurity and engineering leadership, with enterprise security checklists and insights for founders." },
       { property: "og:title", content: "Harsh Verma Insights | Agentic AI & Cybersecurity Articles" },
       { property: "og:description", content: "Read Harsh Verma’s articles on agentic AI, cybersecurity and engineering leadership, with enterprise security checklists and insights for founders." },
-      { property: "og:image", content: "https://www.iamharshverma.com/og-image.jpg" },
-      { name: "twitter:image", content: "https://www.iamharshverma.com/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(insightsJsonLd(insights)) }],
   }),
   component: Insights,
 });

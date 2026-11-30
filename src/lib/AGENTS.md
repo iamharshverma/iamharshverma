@@ -1,3 +1,4 @@
 - Shared content heads own concise summaries, article types and hierarchical breadcrumbs; publication metadata retains source status/abstracts and omits conflicted DOIs, so search cannot imply stronger evidence than the visible record.
 - Publish date metadata only from explicit full source dates; year/month-only dates cannot imply a day of publication.
+- Article and judging search data derive from shared records; local briefs reference originals with isBasedOn, and role cards use CreativeWork rather than invented awards or dated events.
 - Graph edge motion uses a shared selection predicate and SVG-only directional motion; exports share GraphDownloadButton and restore the graph viewport so capture never changes navigation state.

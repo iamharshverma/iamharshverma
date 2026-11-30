@@ -1,12 +1,14 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { canonical, SITE_URL, sourcePublicationDate } from "@/lib/seo";
+import { canonical, SITE_URL } from "@/lib/seo";
+import { articleJsonLd } from "@/lib/content-search";
 import { findInsight, insights } from "@/data/insights";
 import { articleKeywords, articleSeoDescription, articleSeoImage, articleSeoTitle } from "@/lib/article-seo";
 import { Subscribe } from "@/components/site/Subscribe";
 import { KnowledgeCards } from "@/components/site/KnowledgeCards";
 import { relatedKnowledge, topicsFor } from "@/data/knowledge";
 import { KnowledgeGraphEntry } from "@/components/site/KnowledgeGraphEntry";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/insights/$slug")({
   loader: ({ params }) => { const a = findInsight(params.slug); if (!a) throw notFound(); return a; },
@@ -14,7 +16,6 @@ export const Route = createFileRoute("/insights/$slug")({
     if (!a) return { meta: [{ title: "Article not found — Harsh Verma" }, { name: "robots", content: "noindex" }] };
     const t = articleSeoTitle(a), d = articleSeoDescription(a), img = articleSeoImage(a), kw = articleKeywords(a);
     const c = canonical(`/insights/${params.slug}`);
-    const date = sourcePublicationDate(a.date);
     return {
       links: c.links,
       meta: [
@@ -32,14 +33,7 @@ export const Route = createFileRoute("/insights/$slug")({
         { property: "og:image", content: img },
         { name: "twitter:image", content: img },
       ],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "Article", headline: a.title, description: d, keywords: kw.join(", "), about: kw.slice(0, 3).map(name => ({ "@type": "Thing", name })), image: img,
-        ...(date ? { datePublished: date } : {}), url: `${SITE_URL}/insights/${params.slug}`,
-        mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/insights/${params.slug}` }, inLanguage: "en",
-        author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Harsh Verma" },
-        publisher: { "@type": "Person", name: "Harsh Verma" }, ...(a.href ? { sameAs: a.href } : {}),
-        ...(a.sources ? { citation: a.sources.map(source => source.href) } : {}),
-      }) }, { type: "application/ld+json", children: JSON.stringify({
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(articleJsonLd(a)) }, { type: "application/ld+json", children: JSON.stringify({
         "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Insights", item: `${SITE_URL}/insights` },
@@ -59,6 +53,7 @@ function Article() {
       <Link to="/insights" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-brand"><ArrowLeft className="h-4 w-4" />All insights</Link>
       <p className="mt-8 font-mono text-xs text-signal">{a.topic} · {a.pub} · {a.date} · {a.read}</p>
       <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">{a.title}</h1>
+      {a.href && <Button asChild variant="outline" className="mt-5 h-auto max-w-full whitespace-normal py-2.5 text-brand"><a href={a.href} target="_blank" rel="noopener noreferrer">Original article on {a.pub}<ArrowUpRight aria-hidden="true" /></a></Button>}
       <img src={a.img} alt="" className={a.sources ? "mt-8 h-auto max-h-[520px] w-full rounded-lg border border-border object-contain" : "mt-8 aspect-[16/9] w-full rounded-2xl border border-border object-cover"} />
       {a.body ? (
         <div className="mt-10 space-y-6 text-lg leading-relaxed">
