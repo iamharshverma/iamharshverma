@@ -1,5 +1,6 @@
 import championsLogo from "@/assets/champions-speakers-logo.svg.asset.json";
 import americanLogo from "@/assets/all-american-speakers-logo.webp.asset.json";
+import cyberLogo from "@/assets/cyber-security-speakers-logo.webp.asset.json";
 
 export const speakerProfiles = [
   {
@@ -17,5 +18,13 @@ export const speakerProfiles = [
     description: "Explore Harsh’s dedicated speaker listing on All American Speakers for event and booking enquiries.",
     href: "https://www.allamericanspeakers.com/speakers/470303/Harsh-Verma",
     domain: "allamericanspeakers.com",
+  },
+  {
+    name: "The Cyber Security Speakers Agency",
+    logo: cyberLogo.url,
+    label: "Cybersecurity speaker agency",
+    description: "Harsh’s cybersecurity speaker profile with The Cyber Security Speakers Agency, covering AI and security keynotes for booking enquiries.",
+    href: "https://cyber-security-speakers.com/speaker/harsh-verma",
+    domain: "cyber-security-speakers.com",
   },
 ];

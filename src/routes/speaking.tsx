@@ -167,7 +167,7 @@ function Speaking() {
         <Reveal><p className="eyebrow">Featured speaker profiles</p><h2 id="speaker-listings-heading" className="mt-4 font-display text-3xl font-bold md:text-4xl">Listed on Leading Speaker Platforms</h2></Reveal>
         <div className="mt-8 grid gap-6 lg:grid-cols-[220px_1fr]">
           <img src={speakerPhoto.url} alt="Harsh Verma speaking on stage" loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover object-top sm:max-h-96 lg:h-full lg:max-h-none" />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {speakerProfiles.map((listing) => (
               <article key={listing.href} className="group flex min-w-0 flex-col rounded-lg border border-border bg-card p-6 transition-colors hover:border-brand">
                 <div className="flex flex-wrap items-center justify-between gap-3"><span className="grid h-14 w-28 shrink-0 place-items-center rounded-md bg-primary-foreground p-2"><img src={listing.logo} alt={`${listing.name} logo`} loading="lazy" className="max-h-full w-full object-contain" /></span><p className="text-xs text-muted-foreground">{listing.label}</p></div>
