@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, PlayCircle } from "lucide-react";
-import { canonical, SITE_URL } from "@/lib/seo";
+import { canonical, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { PageHero, Reveal } from "@/components/site/Reveal";
 import { insights } from "@/data/insights";
 import { keynotes } from "@/data/media";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/agentic-ai")({
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
       "@context": "https://schema.org", "@type": "CollectionPage", name: "Agentic AI by Harsh Verma", url: `${SITE_URL}/agentic-ai`,
-      about: { "@type": "Thing", name: "Agentic AI" }, author: { "@id": `${SITE_URL}/#person` },
+      about: { "@type": "Thing", name: "Agentic AI" }, author: { "@id": PERSON_ID },
       hasPart: articles.slice(0, 20).map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE_URL}/insights/${a.slug}` })),
     }) }],
   }),

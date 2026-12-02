@@ -11,6 +11,13 @@ export function sourcePublicationDate(value: string): string | undefined {
 
 /** Harsh's other portfolio — same person, declared for search engines only. */
 export const ALT_PORTFOLIO_URL = "https://www.harshverma.me/";
+/** One shared Person identity across iamharshverma.com and harshverma.me so search engines merge both portfolios. */
+export const PERSON_ID = "https://www.harshverma.me/#person";
+export const PERSON_IDENTIFIERS = [
+  "https://www.wikidata.org/wiki/Q139827028",
+  "https://orcid.org/0000-0003-2134-2600",
+  "https://scholar.google.com/citations?user=zSt9oRMAAAAJ",
+];
 
 export const canonical = (path: string) => {
   const href = `${SITE_URL}${path === "/" ? "/" : path}`;
@@ -33,7 +40,7 @@ export const publisherCollectionJsonLd = (
   url: `${SITE_URL}${path}`,
   name,
   description,
-  about: { "@id": `${SITE_URL}/#person` },
+  about: { "@id": PERSON_ID },
   isPartOf: { "@id": `${SITE_URL}/#website` },
   mainEntity: {
     "@type": "ItemList",
@@ -46,20 +53,34 @@ export const publisherCollectionJsonLd = (
         headline: article.title,
         url: `${SITE_URL}/insights/${article.slug}`,
         sameAs: article.href,
-        author: { "@id": `${SITE_URL}/#person` },
+        author: { "@id": PERSON_ID },
       },
     })),
   },
 });
+
+export const homeProfileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/#profilepage`,
+  url: `${SITE_URL}/`,
+  name: "Harsh Verma - Principal Software Engineer AI/ML",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: { "@id": PERSON_ID },
+  mainEntity: { "@id": PERSON_ID },
+  relatedLink: ALT_PORTFOLIO_URL,
+};
 
 export const personJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
+      "@id": PERSON_ID,
       name: "Harsh Verma",
-      url: SITE_URL,
+      alternateName: ["Harsh Verma AI", "iamharshverma", "harshverma59"],
+      description: "Principal Software Engineer at Palo Alto Networks working across AI, cybersecurity and agentic systems; speaker and author.",
+      url: ALT_PORTFOLIO_URL,
       image: new URL(profile.portrait, SITE_URL).href,
       email: `mailto:${profile.email}`,
       jobTitle: profile.title,
@@ -68,7 +89,13 @@ export const personJsonLd = {
       alumniOf: education.map(item => ({ "@type": "CollegeOrUniversity", name: item.school })),
       knowsAbout: ["Artificial Intelligence", "Agentic AI", "AI Security", "Machine Learning", "Cybersecurity", "Autonomous Agents", "Distributed Systems", "AI Governance"],
       memberOf: { "@type": "Organization", name: "Forbes Technology Council" },
-      sameAs: Array.from(new Set([ALT_PORTFOLIO_URL, ...Object.values(links)])),
+      mainEntityOfPage: ALT_PORTFOLIO_URL,
+      identifier: [
+        { "@type": "PropertyValue", propertyID: "Wikidata", value: "Q139827028", url: PERSON_IDENTIFIERS[0] },
+        { "@type": "PropertyValue", propertyID: "ORCID", value: "0000-0003-2134-2600", url: PERSON_IDENTIFIERS[1] },
+        { "@type": "PropertyValue", propertyID: "GoogleScholar", value: "zSt9oRMAAAAJ", url: PERSON_IDENTIFIERS[2] },
+      ],
+      sameAs: Array.from(new Set([ALT_PORTFOLIO_URL, SITE_URL + "/", ...PERSON_IDENTIFIERS, ...Object.values(links)])),
     },
     {
       "@type": "WebSite",
@@ -76,7 +103,9 @@ export const personJsonLd = {
       url: SITE_URL,
       name: "Harsh Verma",
       inLanguage: "en",
-      publisher: { "@id": `${SITE_URL}/#person` },
+      publisher: { "@id": PERSON_ID },
+      about: { "@id": PERSON_ID },
+      relatedLink: ALT_PORTFOLIO_URL,
     },
   ],
 };

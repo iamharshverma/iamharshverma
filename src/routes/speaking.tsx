@@ -1,6 +1,6 @@
 import { SeoSummary } from "@/components/site/SeoSummary";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonical, SITE_URL } from "@/lib/seo";
+import { canonical, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { Clock, Play, Gavel, CalendarDays, MapPin, ArrowUpRight, BadgeCheck } from "lucide-react";
@@ -41,13 +41,13 @@ export const Route = createFileRoute("/speaking")({
       "@id": `${SITE_URL}/speaking#page`,
       name: "AI keynote talks by Harsh Verma",
       url: `${SITE_URL}/speaking`,
-      about: { "@id": `${SITE_URL}/#person` },
+      about: { "@id": PERSON_ID },
       mainEntity: {
         "@type": "ItemList",
         itemListElement: keynotes.map((keynote, index) => ({
           "@type": "ListItem", position: index + 1,
           item: { "@type": "CreativeWork", name: keynote.title, description: keynote.desc,
-            url: keynote.href, author: { "@id": `${SITE_URL}/#person` } },
+            url: keynote.href, author: { "@id": PERSON_ID } },
         })),
       },
     }) }, { type: "application/ld+json", children: JSON.stringify(judgingJsonLd(judging)) }],

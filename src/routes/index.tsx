@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonical } from "@/lib/seo";
+import { canonical, homeProfileJsonLd } from "@/lib/seo";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -24,6 +24,7 @@ export const Route = createFileRoute("/")({
       canonical("/").url,
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "msvalidate.01", content: "654F28F241C4A368F62CA554C1BD4727" },
       { title: "Harsh Verma - Principal Software Engineer AI/ML" },
       { name: "description", content: `Harsh Verma, ${profile.title} at ${profile.company}, speaker and author. Explore AI, cybersecurity, agentic systems and AI advisory for founders.` },
       { property: "og:title", content: "Harsh Verma - Principal Software Engineer AI/ML" },
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: "https://www.iamharshverma.com/og-image.jpg" },
       { name: "twitter:image", content: "https://www.iamharshverma.com/og-image.jpg" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(homeProfileJsonLd) }],
   }),
   component: Home,
 });

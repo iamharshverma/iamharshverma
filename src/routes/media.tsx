@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Download, Mic2, Search, SlidersHorizontal } from "lucide-react";
-import { canonical, SITE_URL } from "@/lib/seo";
+import { canonical, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Reveal, PageHero, Counter } from "@/components/site/Reveal";
 import { LogoTile } from "@/components/site/Interactive";
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/media")({
     links: canonical("/media").links,
     meta: [canonical("/media").url, { title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": [
-      { "@type": "CollectionPage", "@id": `${SITE_URL}/media#collection`, url: `${SITE_URL}/media`, name: title, description, about: { "@id": `${SITE_URL}/#person` }, isPartOf: { "@id": `${SITE_URL}/#website` } },
+      { "@type": "CollectionPage", "@id": `${SITE_URL}/media#collection`, url: `${SITE_URL}/media`, name: title, description, about: { "@id": PERSON_ID }, isPartOf: { "@id": `${SITE_URL}/#website` } },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Media", item: `${SITE_URL}/media` }] },
     ] }) }],
   }), component: MediaPage,

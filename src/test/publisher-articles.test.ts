@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { forbesArticles, hackerNoonArticles } from "@/data/publisher-articles";
 import { findInsight } from "@/data/insights";
 import { rsacArticles } from "@/data/rsac";
-import { publisherCollectionJsonLd, SITE_URL } from "@/lib/seo";
+import { publisherCollectionJsonLd, SITE_URL, PERSON_ID } from "@/lib/seo";
 
 describe("Publisher article collections", () => {
   it.each([
-    { path: "/forbes", name: "Forbes", articles: forbesArticles, count: 7 },
+    { path: "/forbes", name: "Forbes", articles: forbesArticles, count: 8 },
     { path: "/hackernoon", name: "HackerNoon", articles: hackerNoonArticles, count: 12 },
     { path: "/rsac", name: "RSAC", articles: rsacArticles, count: 4 },
   ])("describes the real $name articles with local URLs and original sources", ({ path, name, articles, count }) => {
@@ -20,18 +20,18 @@ describe("Publisher article collections", () => {
       expect(entry.position).toBe(index + 1);
       expect(entry.item.url).toBe(`${SITE_URL}/insights/${article.slug}`);
       expect(entry.item.sameAs).toBe(article.href);
-      expect(entry.item.author["@id"]).toBe(`${SITE_URL}/#person`);
+      expect(entry.item.author["@id"]).toBe(PERSON_ID);
     }
   });
 
-  it("includes all seven existing Forbes articles and no other publishers", () => {
-    expect(forbesArticles).toHaveLength(7);
+  it("includes all eight existing Forbes articles and no other publishers", () => {
+    expect(forbesArticles).toHaveLength(8);
     for (const article of forbesArticles) {
       expect(article.pub).toBe("Forbes Council");
       expect(new URL(article.href).hostname).toBe("www.forbes.com");
       expect(findInsight(article.slug)).toBe(article);
     }
-    expect(forbesArticles[0]?.title).toBe("Physical AI Is Coming: When AI Stops Generating Content And Starts Acting On The World");
+    expect(forbesArticles[0]?.title).toBe("When AI Agents Go Rogue: The Rise Of Machine-On-Machine Cyberattacks");
   });
 
   it("includes all twelve existing HackerNoon articles and interview", () => {

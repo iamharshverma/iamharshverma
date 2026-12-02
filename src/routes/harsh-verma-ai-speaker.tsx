@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/Reveal";
 import { profile, experience, speaking, links } from "@/data/profile";
 import professionalPortrait from "@/assets/harsh-verma-professional-profile.jpg.asset.json";
 import { keynotes } from "@/data/media";
-import { canonical, SITE_URL, ALT_PORTFOLIO_URL } from "@/lib/seo";
+import { canonical, SITE_URL, ALT_PORTFOLIO_URL, PERSON_ID } from "@/lib/seo";
 
 const path = "/harsh-verma-ai-speaker";
 const title = "Harsh Verma - AI & Cybersecurity Engineer";
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/harsh-verma-ai-speaker")({
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: {
           "@type": "Person",
-          "@id": `${SITE_URL}/#person`,
+          "@id": PERSON_ID,
           name: profile.name,
           jobTitle: profile.title,
           worksFor: { "@type": "Organization", name: profile.company },

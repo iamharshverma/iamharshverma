@@ -64,7 +64,7 @@ Public source-linked portfolio. Personal perspectives are not employer endorseme
 - [Reader, Speaker & Press Resources | Harsh Verma](https://www.iamharshverma.com/resources): Download Harsh Verma's professional biographies, speaker and media kits, and find official updates for Beyond AI Engineering and AI vs. AI.
 - [Harsh Verma RSAC Articles | AI Agents & Cybersecurity](https://www.iamharshverma.com/rsac): Explore Harsh Verma’s RSA Conference articles on autonomous defense, AI agent governance, identity security and the clean attack problem.
 - [Harsh Verma Speaker Bio | AI Keynotes & Event Resources](https://www.iamharshverma.com/speaker-bio): Get Harsh Verma’s speaker biography, signature AI talks, past events and downloadable bio PDF for conference organizers planning an AI keynote.
-- [Harsh Verma - Speaker & Author | AI Keynote Talks](https://www.iamharshverma.com/speaking): Harsh Verma, AI keynote speaker and author. Watch talks at VLink, ACM and UC Berkeley SkyDeck on agentic AI, cybersecurity and trust, and invite him to speak.
+- [Harsh Verma - Speaker & Author | AI Keynote Talks](https://www.iamharshverma.com/speaking): Explore Harsh Verma’s AI and cybersecurity keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links.
 - [Harsh Verma — Professional Recommendations](https://www.iamharshverma.com/testimonials): Read sourced professional recommendations for Harsh Verma from managers and collaborators.
 
 ## Publications

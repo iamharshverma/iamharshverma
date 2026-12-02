@@ -1,9 +1,9 @@
 import { type Insight, slugify } from "@/data/insights";
 import { type Judging } from "@/data/media";
 import { articleKeywords, articleSeoDescription, articleSeoImage } from "@/lib/article-seo";
-import { SITE_URL, sourcePublicationDate } from "@/lib/seo";
+import { SITE_URL, PERSON_ID, sourcePublicationDate } from "@/lib/seo";
 
-const person = { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Harsh Verma", url: `${SITE_URL}/` };
+const person = { "@type": "Person", "@id": PERSON_ID, name: "Harsh Verma", url: `${SITE_URL}/` };
 
 /** Describe the local editorial page, not a copy of the publisher's article. */
 export function articleJsonLd(article: Insight) {

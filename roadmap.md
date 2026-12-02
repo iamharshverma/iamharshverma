@@ -1,3 +1,4 @@
+- [x] Verified harshverma.me reciprocal Person identity and matching Bing tag; added Bing homepage verification, ProfilePage schema and validated automatic IndexNow submission for 203 canonical URLs after Pages deployment; all metadata tests and browser checks pass. Live submission occurs on the next deployment; not pushed.
 - [x] Replace listing photo with Speaker Bio photo and add official platform logo thumbnails; verified all three images load and phone fit.
 - [x] Make Speaking judging-card images fill their width without side gaps; verified cover sizing.
 - [x] Add featured Champions Speakers and All American Speakers profile listings after Speaking Reels; verified links, photo and phone layout. Champions profile returns 200; All American Speakers blocks automated checks.

@@ -9,6 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-16">
         <p className="font-display text-4xl font-bold tracking-tight md:text-6xl">Let's talk <span className="text-brand-gradient">AI.</span></p>
         <a href={`mailto:${profile.email}`} className="mt-4 inline-block text-muted-foreground hover:text-brand">{profile.email}</a>
+        <p className="mt-2 text-sm text-muted-foreground">Official portfolio: <a href="https://www.harshverma.me/" rel="me noopener" target="_blank" className="text-brand underline underline-offset-4">harshverma.me</a></p>
         <div className="mt-8 max-w-md"><p className="mb-3 text-sm font-medium">Newsletter — new essays on agentic AI & security</p><Subscribe list="newsletter" /></div>
         <section aria-label="Social media" className="pt-6">
           <p className="eyebrow text-center">Stay connected</p>
