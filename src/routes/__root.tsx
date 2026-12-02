@@ -17,7 +17,7 @@ import { ScrollProgress, ScrollTop } from "@/components/site/Interactive";
 import { AskHarsh } from "@/components/site/AskHarsh";
 import { MobileBookBar } from "@/components/site/MobileBookBar";
 
-import { personJsonLd } from "@/lib/seo";
+import { ALT_PORTFOLIO_URL, PERSON_IDENTIFIERS, personJsonLd } from "@/lib/seo";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -110,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "me", href: "https://www.harshverma.me/" },
+      ...[ALT_PORTFOLIO_URL, ...PERSON_IDENTIFIERS].map(href => ({ rel: "me", href })),
       { rel: "icon", href: "/favicon.png?v=hv-blue", type: "image/png", sizes: "64x64" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=hv-blue" },
     ],

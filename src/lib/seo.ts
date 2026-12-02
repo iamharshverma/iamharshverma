@@ -17,7 +17,10 @@ export const PERSON_IDENTIFIERS = [
   "https://www.wikidata.org/wiki/Q139827028",
   "https://orcid.org/0000-0003-2134-2600",
   "https://scholar.google.com/citations?user=zSt9oRMAAAAJ",
+  "https://www.imdb.com/name/nm18851523/",
 ];
+/** Google Knowledge Graph entity id; declared as an identifier, not a profile link. */
+export const KNOWLEDGE_GRAPH_ID = "/g/11njtn74r4";
 
 export const canonical = (path: string) => {
   const href = `${SITE_URL}${path === "/" ? "/" : path}`;
@@ -94,6 +97,8 @@ export const personJsonLd = {
         { "@type": "PropertyValue", propertyID: "Wikidata", value: "Q139827028", url: PERSON_IDENTIFIERS[0] },
         { "@type": "PropertyValue", propertyID: "ORCID", value: "0000-0003-2134-2600", url: PERSON_IDENTIFIERS[1] },
         { "@type": "PropertyValue", propertyID: "GoogleScholar", value: "zSt9oRMAAAAJ", url: PERSON_IDENTIFIERS[2] },
+        { "@type": "PropertyValue", propertyID: "IMDb", value: "nm18851523", url: PERSON_IDENTIFIERS[3] },
+        { "@type": "PropertyValue", propertyID: "GoogleKnowledgeGraph", value: KNOWLEDGE_GRAPH_ID, url: `https://www.google.com/search?kgmid=${KNOWLEDGE_GRAPH_ID}` },
       ],
       sameAs: Array.from(new Set([ALT_PORTFOLIO_URL, SITE_URL + "/", ...PERSON_IDENTIFIERS, ...Object.values(links)])),
     },
