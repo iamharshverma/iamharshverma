@@ -26,12 +26,12 @@ export const Route = createFileRoute("/speaking")({
       canonical("/speaking").url,
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Harsh Verma - Speaker & Author | AI Keynote Talks" },
-      { name: "description", content: "Explore Harsh Verma’s AI and cybersecurity keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
-      { property: "og:title", content: "Harsh Verma - Speaker & Author | AI Keynote Talks" },
-      { property: "og:description", content: "Explore Harsh Verma’s AI and cybersecurity keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
-      { name: "twitter:title", content: "Harsh Verma - Speaker & Author | AI Keynote Talks" },
-      { name: "twitter:description", content: "Explore Harsh Verma’s AI and cybersecurity keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
+      { title: "Harsh Verma - Cyber Security Speaker & AI Keynote Speaker" },
+      { name: "description", content: "Book Harsh Verma, a cyber security speaker and AI security keynote speaker listed by leading speaker agencies. Explore keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
+      { property: "og:title", content: "Harsh Verma - Cyber Security Speaker & AI Keynote Speaker" },
+      { property: "og:description", content: "Book Harsh Verma, a cyber security speaker and AI security keynote speaker listed by leading speaker agencies. Explore keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
+      { name: "twitter:title", content: "Harsh Verma - Cyber Security Speaker & AI Keynote Speaker" },
+      { name: "twitter:description", content: "Book Harsh Verma, a cyber security speaker and AI security keynote speaker listed by leading speaker agencies. Explore keynotes, hackathon judging, awards panels and startup mentorship, with recordings and official source links." },
       { property: "og:image", content: profile.stagePhoto },
       { name: "twitter:image", content: profile.stagePhoto },
     ],
@@ -164,7 +164,7 @@ function Speaking() {
       </section>
       <section className="mx-auto max-w-6xl px-6 pb-20"><Reveal><p className="eyebrow">Reels</p><h2 className="mb-8 mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Backstage in 60 Seconds</h2></Reveal><ReelWall /></section>
       <section className="mx-auto max-w-6xl px-6 pb-20" aria-labelledby="speaker-listings-heading">
-        <Reveal><p className="eyebrow">Featured speaker profiles</p><h2 id="speaker-listings-heading" className="mt-4 font-display text-3xl font-bold md:text-4xl">Listed on Leading Speaker Platforms</h2></Reveal>
+        <Reveal><p className="eyebrow">Featured speaker profiles</p><h2 id="speaker-listings-heading" className="mt-4 font-display text-3xl font-bold md:text-4xl">Listed on Leading Speaker Platforms</h2><p className="mt-3 max-w-2xl text-muted-foreground">Verified listings as a cyber security speaker and AI security keynote speaker with international speaker agencies.</p></Reveal>
         <div className="mt-8 grid gap-6 lg:grid-cols-[220px_1fr]">
           <img src={speakerPhoto.url} alt="Harsh Verma speaking on stage" loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover object-top sm:max-h-96 lg:h-full lg:max-h-none" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
