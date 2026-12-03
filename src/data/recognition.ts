@@ -22,6 +22,7 @@ import bcsPortrait from "@/assets/harsh-verma-bcs-interview.jpg.asset.json";
 import xRaisedPortrait from "@/assets/harsh-verma-x-raised-interview.jpg.asset.json";
 import hackerNoonCover from "@/assets/harsh-verma-hackernoon-interview.jpg.asset.json";
 import influencerUkCover from "@/assets/harsh-verma-influencer-uk-interview.jpg.asset.json";
+import reputationPortrait from "@/assets/harsh-verma-reputation-interview.jpg.asset.json";
 
 export type MagazineFeature = {
   featured?: boolean;
@@ -111,4 +112,13 @@ export const magazineFeatures: MagazineFeature[] = [{
     { label: "Instagram", href: "https://www.instagram.com/p/DftthWtK70s/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/feed/update/urn:li:activity:7527288512111501312/" },
   ],
+}, {
+  title: "How Companies Using AI Will Most Stand Out as Trustworthy and Respected",
+  name: "Harsh Verma",
+  outlet: "Reputation Intelligence",
+  kind: "Interview",
+  headline: "Harsh Verma on why autonomous AI agents change the definition of organizational trust, the gap between AI adoption and governance readiness, and what leaders must do about it.",
+  storyUrl: "https://reputation.substack.com/p/how-companies-using-ai-will-most",
+  cover: reputationPortrait.url,
+  documents: [],
 }];

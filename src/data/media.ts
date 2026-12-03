@@ -8,8 +8,21 @@ import ieeeSacThumbnail from "@/assets/ieee-sac.svg.asset.json";
 import citrisAicThumbnail from "@/assets/citris-aic.jpg.asset.json";
 import skydeckAdvisorListingPreview from "@/assets/skydeck_advisor_listing_preview.webp.asset.json";
 import skydeckAdvisorListingFull from "@/assets/skydeck_advisor_listing_full.webp.asset.json";
+import reputationInterviewCover from "@/assets/harsh-verma-reputation-interview-cover.webp.asset.json";
 export type MediaItem = { title: string; img: string; cat: string; group: string; year: number; outlet: string; quote: string; href: string | null; cta: string | null; featured: boolean };
 export const media: MediaItem[] = [
+ {
+  "title": "Reputation Intelligence: How Companies Using AI Will Most Stand Out as Trustworthy and Respected",
+  "img": reputationInterviewCover.url,
+  "cat": "Written Interview",
+  "year": 2026,
+  "outlet": "Reputation Intelligence",
+  "quote": "Deploying autonomous AI agents that can make decisions, access sensitive information and act on behalf of people means the definition of organizational trust is fundamentally changing.",
+  "href": "https://reputation.substack.com/p/how-companies-using-ai-will-most",
+  "cta": "Read Interview",
+  "featured": true,
+  "group": "Podcasts & Interviews"
+ },
  {
   "title": "Influencer Magazine UK: Making Intelligent Machines Worthy of Our Trust",
   "img": "/__l5e/assets-v1/3c58b507-8208-49f3-b143-7ca23e0a2d9c/harsh-verma-influencer-uk-interview.jpg",

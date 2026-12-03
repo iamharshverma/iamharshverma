@@ -27,7 +27,7 @@ describe("Authority platform rules", () => {
     );
   });
   it("retains the existing owner-provided speaking totals", () =>
-    expect(ownerReportedSpeakingMetrics.map((metric) => metric.v)).toEqual([43, 10, 21, 6]));
+    expect(ownerReportedSpeakingMetrics.map((metric) => metric.v)).toEqual([44, 10, 21, 6]));
   it("uses January 2027 for both research archive books", () =>
     expect(research.filter((r) => r.kind === "Book").map((r) => r.meta)).toEqual([
       "Coming January 2027",

@@ -19,7 +19,7 @@ export function classifyMedia(item: MediaItem): { category: MediaCategory; conte
   if (/press-release|press_release|pr_news|marketersmedia|newsfile|markets\.businessinsider|streetinsider|barchart|newsbreak|finance\.yahoo|global syndicate/i.test(source))
     return { category: "Press Releases & Syndicated", contentType: "Press Release / Syndicated Distribution", review: false };
   if (item.group === "Institutional") return { category: "Institutional Features", contentType: /newsletter/i.test(item.title) ? "Newsletter mention" : /directory|listing/i.test(item.title) ? "Professional directory listing" : "Institutional profile", review: false };
-  if (item.group === "Podcasts & Interviews") return { category: "Interviews & Podcasts", contentType: /magazine|hackernoon/i.test(item.outlet) ? "Written interview" : /youtu|xraised/i.test(item.href ?? "") ? "Video interview" : /lifepage/i.test(item.href ?? "") ? "Career interview" : "Podcast / conversation", review: false };
+  if (item.group === "Podcasts & Interviews") return { category: "Interviews & Podcasts", contentType: /magazine|hackernoon|substack|reputation intelligence/i.test(`${item.outlet} ${item.href ?? ""}`) ? "Written interview" : /youtu|xraised/i.test(item.href ?? "") ? "Video interview" : /lifepage/i.test(item.href ?? "") ? "Career interview" : "Podcast / conversation", review: false };
   if (item.group === "Keynotes & Talks") return { category: "Video & Broadcast", contentType: /youtu/i.test(item.href ?? "") ? "Event recording" : "Speaker / event listing", review: !/youtu/i.test(item.href ?? "") };
   if (item.group === "Awards & Honors") return { category: "Recognition Coverage", contentType: /candidate/i.test(item.title) ? "Award candidate listing" : /nominat/i.test(item.title) ? "Nomination announcement" : /directory|winners|honorees/i.test(item.href ?? "") ? "Award organization listing" : "Recognition-related feature", review: false };
   if (item.group === "Press") return { category: "Editorial & Commentary", contentType: "Editorial feature", review: !/editorial|magazine|technical editorial|global profile/i.test(item.cat) };
@@ -70,4 +70,4 @@ export function filterCoverage(records: readonly Coverage[], options: { query: s
     .sort((a, b) => options.sort === "title" ? a.title.localeCompare(b.title) : (options.sort === "oldest" ? 1 : -1) * (a.year - b.year || (Date.parse(a.date) - Date.parse(b.date))));
 }
 
-export const mediaImpact = [{ v: 45, s: "+", l: "Media features", d: 0 }, { v: 3.75, s: "B+", l: "Reported syndicated reach", d: 2 }, { v: 14, s: "+", l: "Podcasts & keynotes", d: 0 }, { v: 100, s: "M+", l: "Reported global reach", d: 0 }];
+export const mediaImpact = [{ v: 46, s: "+", l: "Media features", d: 0 }, { v: 3.75, s: "B+", l: "Reported syndicated reach", d: 2 }, { v: 14, s: "+", l: "Podcasts & keynotes", d: 0 }, { v: 100, s: "M+", l: "Reported global reach", d: 0 }];

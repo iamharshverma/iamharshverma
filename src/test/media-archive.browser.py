@@ -14,7 +14,7 @@ async def main():
         archive = page.locator("#media-archive")
         await expect(archive.locator("article")).to_have_count(6)
         await archive.get_by_role("button", name="Explore More", exact=True).click()
-        await expect(archive.locator("article")).to_have_count(45)
+        await expect(archive.locator("article")).to_have_count(46)
         await expect(archive.get_by_role("button", name="Explore More", exact=True)).to_have_count(0)
         source = (Path(__file__).parent.parent / "data" / "media.ts").read_text()
         records = json.loads(source.split("export const media: MediaItem[] = ")[1].split("\n];")[0] + "]")
@@ -30,7 +30,7 @@ async def main():
         await expect(archive.locator("article")).to_have_count(6)
         await archive.get_by_role("button", name="Explore More", exact=True).click()
         await expect(archive.locator("article")).to_have_count(7)
-        print("Verified all 45 detail popups, original links and summaries, one-click archive expansion and filtered interviews.")
+        print("Verified all 46 detail popups, original links and summaries, one-click archive expansion and filtered interviews.")
         await browser.close()
 
 
