@@ -317,3 +317,4 @@
 - [x] Optimize article/judging metadata and structured data; verified 37 articles, 37 role records and 203 canonical sitemap pages.
 - [x] Deliver all search updates and top-of-article source links to GitHub; verified every repository file matches.
 - [x] Update the Reputation Intelligence Media thumbnail with the original uncropped artwork, add it as the first of seven Featured Spotlight stories, verify both views and push all changes to iamharshverma/iamharshverma.
+- [ ] Deliver full-thumbnail display and validated Pages image-byte repair to GitHub; verify the live Media thumbnail after deployment.

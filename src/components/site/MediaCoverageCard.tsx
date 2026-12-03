@@ -5,8 +5,8 @@ import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } 
 
 export function MediaCoverageCard({ item }: { item: Coverage }) {
   const content = <>
-    <div className="aspect-[600/340] overflow-hidden bg-muted/30">
-      <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+    <div className="flex aspect-[600/340] items-center justify-center overflow-hidden border-b border-border bg-background">
+      <img src={item.image} alt="" loading="lazy" className="h-full w-full object-contain" />
     </div>
     <div className="p-5">
       <p className="font-mono text-[11px] leading-relaxed text-signal">{item.category} · {item.year}</p>

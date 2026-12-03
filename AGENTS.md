@@ -70,3 +70,4 @@ use the editor.
 - Knowledge Impact shares full topic-matched portal resources across every lens; its validated URL owns graph and simulation configuration, while running progress remains local so shared links never execute automatically.
 - Knowledge pages reserve thumbnails for resource collections and dedicated domain artwork; inspectors and source anchors use text to prevent duplicate covers on a page. Domain artwork is centralized and mirrored for static hosting.
 - KnowledgeExplorer shares selection/fullscreen; details are exclusive.
+- Validate/decode mirrored image bytes before Pages upload; encoded text cannot render as images.

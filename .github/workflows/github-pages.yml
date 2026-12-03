@@ -35,6 +35,8 @@ jobs:
         name: Prepare Pages folder
         run: |
           cp -r github-pages/__l5e dist/client/
+          python3 -m unittest discover -s scripts -p 'test_prepare_pages_images.py'
+          python3 scripts/prepare_pages_images.py dist/client/__l5e
           cd dist/client
           touch .nojekyll
           cp index.html 404.html
