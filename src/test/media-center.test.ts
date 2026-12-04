@@ -36,6 +36,12 @@ describe("Media source organization", () => {
   it("gives each of the 46 entries a distinct thumbnail", () => {
     expect(new Set(mediaCoverage.map(item => item.image)).size).toBe(46);
   });
+  it("serves all 46 thumbnails from this site's own asset storage", () => {
+    for (const item of mediaCoverage) {
+      expect(item.image, item.title).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(item.image, item.title).toMatch(/\.(webp|png|jpe?g)$/);
+    }
+  });
   it("retains every original media URL", () => {
     const urls = new Set(mediaCoverage.flatMap(item => [item.url, ...item.distributions.map(source => source.url)]));
     for (const source of media) expect(urls.has(source.href)).toBe(true);
