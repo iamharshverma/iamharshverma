@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonical, homeProfileJsonLd } from "@/lib/seo";
+import { canonical, HOME_DESCRIPTION, HOME_TITLE, homeProfileJsonLd } from "@/lib/seo";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -25,10 +25,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "msvalidate.01", content: "654F28F241C4A368F62CA554C1BD4727" },
-      { title: "Harsh Verma - Principal Software Engineer AI/ML" },
-      { name: "description", content: `Harsh Verma, ${profile.title} at ${profile.company}, cyber security speaker and author. Explore AI security keynotes, cybersecurity, agentic systems and AI advisory for founders.` },
-      { property: "og:title", content: "Harsh Verma - Principal Software Engineer AI/ML" },
-      { property: "og:description", content: `Harsh Verma, ${profile.title} at ${profile.company}, cyber security speaker and author. Explore AI security keynotes, cybersecurity, agentic systems and AI advisory for founders.` },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESCRIPTION },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESCRIPTION },
       { property: "og:image", content: "https://www.iamharshverma.com/og-image.jpg" },
       { name: "twitter:image", content: "https://www.iamharshverma.com/og-image.jpg" },
     ],

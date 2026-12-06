@@ -7,7 +7,7 @@ import { ownerReportedSpeakingMetrics } from "@/data/metrics";
 
 describe("Connected portfolio content", () => {
   it("adds a plus to every retained Speaking career counter", () => {
-    expect(ownerReportedSpeakingMetrics.map(m => `${m.v}${m.suffix}`)).toEqual(["43+", "10+", "21+", "6+"]);
+    expect(ownerReportedSpeakingMetrics.map(m => `${m.v}${m.suffix}`)).toEqual(["44+", "10+", "21+", "6+"]);
   });
   it("provides six distinct topic illustrations and distinct archive covers", () => {
     expect(researchFocus).toHaveLength(6);

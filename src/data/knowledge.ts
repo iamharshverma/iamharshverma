@@ -80,6 +80,28 @@ export const resources = [
     topic: "Agentic AI",
   },
 ];
+const withKnowledgeImage = (item: KnowledgeItem): KnowledgeItem => ({
+  ...item,
+  image: knowledgeImages[item.title] ?? contentImage(item.title, item.kind, item.image),
+});
+
+const mediaKnowledge = (m: (typeof media)[number]): KnowledgeItem => ({
+  id: `media:${slugify(m.title)}`,
+  slug: slugify(m.title),
+  kind: "Media",
+  title: m.title,
+  summary: m.quote,
+  topics: topicsFor(m.title + m.quote),
+  technology: [],
+  publisher: m.outlet,
+  year: m.year,
+  source: m.href ?? "",
+  image: m.img,
+});
+
+/** Every Media archive record has a canonical detail page, including recorded talks. */
+export const mediaDetails: KnowledgeItem[] = media.map(item => withKnowledgeImage(mediaKnowledge(item)));
+
 export const knowledge: KnowledgeItem[] = [
   ...insights.map((a) => ({
     id: `article:${a.slug}`,
@@ -148,19 +170,7 @@ export const knowledge: KnowledgeItem[] = [
   })),
   ...media
     .filter((m) => m.href && m.group !== "Keynotes & Talks")
-    .map((m) => ({
-      id: `media:${slugify(m.title)}`,
-      slug: slugify(m.title),
-      kind: "Media",
-      title: m.title,
-      summary: m.quote,
-      topics: topicsFor(m.title + m.quote),
-      technology: [],
-      publisher: m.outlet,
-      year: m.year,
-      source: m.href ?? "",
-      image: m.img,
-    })),
+    .map(mediaKnowledge),
   ...research
     .filter((r) => r.kind !== "Book")
     .map((r, i) => ({
@@ -194,7 +204,7 @@ export const knowledge: KnowledgeItem[] = [
     year: null,
     source: r.href,
   })),
-].map((item) => ({ ...item, image: knowledgeImages[item.title] ?? contentImage(item.title, item.kind, "image" in item ? item.image : undefined) }));
+].map(withKnowledgeImage);
 export type KnowledgeFilters = {
   resource?: string;
   q?: string;

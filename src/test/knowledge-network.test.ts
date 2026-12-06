@@ -141,7 +141,7 @@ describe("Personal Knowledge Hub graph", () => {
       ["Article", 6],
       ["Research", 3],
       ["Keynote", 2],
-      ["Media", 3],
+      ["Media", 4],
       ["Publication", 14],
     ]);
   });

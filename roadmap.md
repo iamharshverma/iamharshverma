@@ -1,3 +1,5 @@
+- [ ] Deliver all saved changes to GitHub, verify the 211-URL live sitemap and submit it to Google Search Console; Profile pages “Validate fix” requires the Google report interface.
+- [x] Optimize the homepage for “Harsh Verma” with concise name-first metadata and include all 46 Media entries in the sitemap; verified the rendered homepage, all 211 public pages, 46 self-canonical Media details and 234 passing tests, without changing the homepage design or pushing to GitHub.
 - [x] Verified harshverma.me reciprocal Person identity and matching Bing tag; added Bing homepage verification, ProfilePage schema and validated automatic IndexNow submission for 203 canonical URLs after Pages deployment; all metadata tests and browser checks pass. Live submission occurs on the next deployment; not pushed.
 - [x] Replace listing photo with Speaker Bio photo and add official platform logo thumbnails; verified all three images load and phone fit.
 - [x] Make Speaking judging-card images fill their width without side gaps; verified cover sizing.

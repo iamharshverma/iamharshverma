@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { knowledge, relatedKnowledge } from "@/data/knowledge";
+import { mediaDetails, relatedKnowledge } from "@/data/knowledge";
 import { contentHead } from "@/lib/content-head";
 import { PageHero } from "@/components/site/Reveal";
 import { KnowledgeCards } from "@/components/site/KnowledgeCards";
@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { KnowledgeGraphEntry } from "@/components/site/KnowledgeGraphEntry";
 export const Route = createFileRoute("/media_/$slug")({
   loader: ({ params }) => {
-    const item = knowledge.find((i) => i.kind === "Media" && i.slug === params.slug);
+    const item = mediaDetails.find((i) => i.slug === params.slug);
     if (!item) throw notFound();
     return item;
   },

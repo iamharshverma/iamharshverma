@@ -1,6 +1,8 @@
 import { education, links, profile } from "@/data/profile";
 
 export const SITE_URL = "https://www.iamharshverma.com";
+export const HOME_TITLE = "Harsh Verma | Principal Software Engineer AI/ML";
+export const HOME_DESCRIPTION = "Harsh Verma is a Principal Software Engineer at Palo Alto Networks working on AI, cybersecurity and agentic systems. Explore his keynotes, articles and media.";
 
 /** Never turn a year or a month into an invented publication day. */
 export function sourcePublicationDate(value: string): string | undefined {
@@ -69,7 +71,7 @@ export const homeProfileJsonLd = {
   "@type": "ProfilePage",
   "@id": `${SITE_URL}/#profilepage`,
   url: `${SITE_URL}/`,
-  name: "Harsh Verma - Principal Software Engineer AI/ML",
+  name: HOME_TITLE,
   isPartOf: { "@id": `${SITE_URL}/#website` },
   about: personRef(),
   mainEntity: personRef(),

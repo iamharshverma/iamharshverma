@@ -729,4 +729,44 @@
   <url>
     <loc>https://www.iamharshverma.com/insights/when-ai-agents-go-rogue-the-rise-of-machine-on-machine-cyberattacks</loc>
   </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/reputation-intelligence-how-companies-using-ai-will-most-stand-out-as-trustworth</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/uc-berkeley-skydeck-the-era-of-agentic-security-batch-21-keynote</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/health-tech-week-2026-featured-keynote-speaker-clinical-ai-authority</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/uc-berkeley-skydeck-workshop-era-of-agentic-security-and-governance-in-the-age-o</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/sz-179-the-digital-battleground-quantum-cyber-security</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/futureagi-powering-cybersecurity-with-genai-intelligent-agents</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/chai-coaching-how-to-control-your-job-interview-convince-recruiters-to-hire-you</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.iamharshverma.com/media/trueml-talks-35-big-data-and-ml-practices-at-palo-alto-networks</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
