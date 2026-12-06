@@ -39,6 +39,7 @@ describe("Public search discovery", () => {
     expect(homeProfileJsonLd["@type"]).toBe("ProfilePage");
     expect(homeProfileJsonLd.url).toBe(`${SITE_URL}/`);
     expect(homeProfileJsonLd.mainEntity["@id"]).toBe(PERSON_ID);
+    expect(homeProfileJsonLd.mainEntity["@type"]).toBe("Person");
     expect(homeProfileJsonLd.relatedLink).toBe("https://www.harshverma.me/");
   });
 });

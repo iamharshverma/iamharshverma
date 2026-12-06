@@ -62,6 +62,8 @@ export const publisherCollectionJsonLd = (
   },
 });
 
+export const personRef = () => ({ "@type": "Person", "@id": PERSON_ID, name: "Harsh Verma", url: ALT_PORTFOLIO_URL });
+
 export const homeProfileJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -69,8 +71,8 @@ export const homeProfileJsonLd = {
   url: `${SITE_URL}/`,
   name: "Harsh Verma - Principal Software Engineer AI/ML",
   isPartOf: { "@id": `${SITE_URL}/#website` },
-  about: { "@id": PERSON_ID },
-  mainEntity: { "@id": PERSON_ID },
+  about: personRef(),
+  mainEntity: personRef(),
   relatedLink: ALT_PORTFOLIO_URL,
 };
 

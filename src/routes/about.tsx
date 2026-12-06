@@ -1,6 +1,6 @@
 import { SeoSummary } from "@/components/site/SeoSummary";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonical } from "@/lib/seo";
+import { canonical, personRef, SITE_URL } from "@/lib/seo";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Briefcase, GraduationCap, MapPin, ChevronDown, ChevronUp } from "lucide-react";
@@ -26,8 +26,11 @@ export const Route = createFileRoute("/about")({
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
       "@context": "https://schema.org", "@type": "ProfilePage",
-      url: "https://www.iamharshverma.com/about",
-      mainEntity: { "@id": "https://www.iamharshverma.com/#person" },
+      "@id": `${SITE_URL}/about#profilepage`,
+      url: `${SITE_URL}/about`,
+      name: "Harsh Verma - Artificial Intelligence Engineer | About",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: personRef(),
     }) }],
   }),
   component: About,
