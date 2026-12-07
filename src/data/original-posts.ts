@@ -11,11 +11,89 @@ import mvBadge from "@/assets/bwg-platform-builder-badge.png.asset.json";
 import svlCover from "@/assets/bwg-sunnyvale-app-builders.jpg.asset.json";
 import svlBadge from "@/assets/bwg-app-builder-badge.png.asset.json";
 import gdeLogo from "@/assets/google-developer-experts-logo.jpg.asset.json";
+import mapsWelcome from "@/assets/maps-community-day-welcome.webp.asset.json";
+import mapsLounge from "@/assets/google-sf-colorful-lounge.webp.asset.json";
+import mapsCourtyard from "@/assets/google-sf-rincon-courtyard.webp.asset.json";
+import mapsHarsh from "@/assets/harsh-verma-maps-community-day.webp.asset.json";
+import mapsExplore from "@/assets/maps-community-day-explore.webp.asset.json";
+import mapsBreakouts from "@/assets/maps-community-day-breakout-sessions.webp.asset.json";
 
 export type OriginalPost = Blog & { body: { h?: string; p: string[]; checklist?: string[]; img?: BodyImage }[]; sources?: { title: string; href: string }[] };
 
 // Essays published first on this site. href is empty: the page itself is the original.
 export const originalPosts: OriginalPost[] = [
+  {
+    title: "Google Maps Platform Community Day 2026: Agents Meet the Real World",
+    img: mapsWelcome.url,
+    pub: "iamharshverma.com",
+    topic: "Agentic AI",
+    date: "December 7, 2026",
+    read: "8 min read",
+    href: "",
+    excerpt: "A day of amazing energy at Google’s San Francisco office: geospatial grounding, intuitive agents, multi-agent architecture and the scenic moments that brought the real-world theme to life.",
+    seo: {
+      title: "Google Maps Community Day 2026 | Harsh Verma",
+      description: "Harsh Verma’s photo-led recap of Google Maps Platform Community Day in San Francisco: AI agents, geospatial grounding and views from Google’s SF office.",
+      image: mapsWelcome.url,
+      keywords: ["Google Maps Platform Community Day 2026", "Google Maps Platform", "San Francisco", "geospatial AI", "Maps Grounding Lite", "multi-agent architectures", "Harsh Verma"],
+    },
+    sources: [
+      { title: "Google Maps Platform Community Day — official San Francisco event page", href: "https://rsvp.withgoogle.com/events/google-maps-platform-community-day-sf/home?pli=1" },
+      { title: "Google Maps Platform: grounding agents with geospatial context and MCP", href: "https://developers.google.com/maps/architecture/grounding-with-maps-mcp" },
+      { title: "Google Maps Platform: grounding with Maps data and imagery", href: "https://mapsplatform.google.com/intl/en_uk/maps-products/grounding/" },
+      { title: "Google Maps Platform: Maps Builder agent resources", href: "https://developers.google.com/maps/ai/build-with-ai" },
+    ],
+    body: [
+      { h: "December 3, San Francisco: Build, Ask, Explore with AI", p: [
+        "On December 3, 2026, I attended Google Maps Platform Community Day at the Google office in San Francisco, California. The theme on the welcome board said it beautifully: Build, Ask, Explore with AI. It was a fitting invitation for a day centered on connecting AI development to places, people and the physical world.",
+        "What stayed with me was the amazing energy: a builder community coming together around a practical question. How do we move from impressive AI conversations to consequential, real-world agents? The opportunity to connect with AI experts and leaders from across Google made the day feel especially valuable.",
+        "This is my personal recap, illustrated with photos I took at the event. The five technical themes below follow the announced program supplied with the event invitation; the architectural examples and recommendations are my own reflections, not a session transcript, speaker quotations or claims about demonstrations I completed.",
+      ], img: { src: mapsHarsh.url, alt: "Harsh Verma attending Google Maps Platform Community Day in San Francisco on December 3, 2026", caption: "At Community Day in Google’s San Francisco office — Build, Ask, Explore with AI.", portrait: true } },
+      { h: "The Energy: Curious Builders, Shared Possibilities", p: [
+        "There is something special about being in a place where the conversation is not just about what AI might do, but what we should build with it. For me, Community Day captured that sense of possibility. Location technology gives agent development a concrete starting point: a place to reach, a route to understand, a neighborhood to explore or a scene to visualize.",
+        "The office itself added to that atmosphere. Bright circular seating in Google colors, exposed wooden beams and the playful surroundings made a memorable setting for a technically ambitious day. These were the small visual moments I wanted to keep alongside the engineering ideas — reminders that creativity and rigor can share the same room.",
+      ], img: { src: mapsLounge.url, alt: "Colorful circular lounge seats beneath a Google logo at the San Francisco office", caption: "A colorful corner of Google SF: a little playfulness alongside serious ideas." } },
+      { h: "1. Google Maps Grounding Lite & Multi-Agent Architectures", p: [
+        "An agent can produce a convincing answer about a location without knowing whether that answer is useful in the real world. Geospatial grounding addresses that gap by bringing external location context into the reasoning process. Google’s architecture guide describes using Maps data and Model Context Protocol integration to connect agents to information about places, routes and environmental conditions.",
+        "The multi-agent angle is especially interesting. In a hypothetical trip-planning workflow, one agent could clarify the traveler’s intent, another retrieve location information, and another assemble a plan. The important part is not how many agents participate. It is whether they exchange evidence and constraints rather than passing along confident but unsupported conclusions.",
+        "My engineering takeaway: preserve the source, freshness and uncertainty of information across every handoff. A grounded result should remain grounded when another agent summarizes it. If a lookup fails or information is incomplete, the final answer should say so rather than silently inventing the missing detail.",
+      ] },
+      { h: "2. Optimizing Agent Ecosystems with Dynamic Context", p: [
+        "The announced dynamic-context theme gets at a common design problem: the right information changes as the task changes. A person exploring a city, a business coordinating a delivery and a developer creating a location-based experience do not need the same context, even when they are looking at the same map.",
+        "My interpretation is that context should be selected deliberately, not accumulated endlessly. An agent ecosystem benefits from relevant evidence at the moment of a decision: the current user intent, the permitted tools, the necessary location information and any constraints that have changed. More context is not automatically better context.",
+        "For a system I would design, that means explicit context contracts between agents, bounded retrieval and clear rules for refreshing stale information. It also means keeping private user data out of unrelated handoffs. Dynamic context is both a quality problem and a trust problem: the agent should know enough to help, without receiving more authority or personal information than the task requires.",
+      ] },
+      { h: "3. Rapid AI Prototyping with Builder Agent", p: [
+        "Rapid AI Prototyping with Builder Agent was another announced topic. The appeal is easy to understand: lower the distance between an idea and something a person can inspect. A location-based concept becomes much easier to discuss when it can be expressed as an interactive experience rather than a long requirements document.",
+        "For me, the useful mindset is prototype to learn. Could a conversational interface help someone discover nearby places? Would a map make an agent’s recommendation easier to understand? What would a user need to see before trusting that recommendation? These are questions a small prototype can explore before a team commits to a larger implementation.",
+        "A prototype is not a production guarantee. Before release, I would still review API access, location privacy, attribution requirements, cost exposure, accessibility and behavior when tools fail. The Builder Agent name here reflects the supplied event topic; product names and availability can change, so the linked Google resources should be checked before choosing an implementation tool.",
+      ] },
+      { h: "4. Immersive Photorealistic 3D Map Visualizations", p: [
+        "Photorealistic 3D map visualization adds another dimension to the experience: helping people understand a place spatially rather than only reading about it. For location-aware AI, a visual representation can make an answer more intuitive by connecting the recommendation to the surrounding environment.",
+        "I see potential in exploratory experiences such as previewing a neighborhood or understanding the relationship between nearby landmarks. Those are possible applications, not claims about products demonstrated at the event. The design challenge is to ensure the visualization clarifies the decision rather than becoming visual spectacle on top of an uncertain answer.",
+        "My photo of the Rincon Center courtyard made that theme feel tangible. The surrounding buildings, curved walkways, outdoor seating and open sky show how much context is lost when a place is reduced to a single point. Looking out from Google SF was a scenic reminder of the rich physical world that geospatial systems try to represent.",
+      ], img: { src: mapsCourtyard.url, alt: "View from Google’s San Francisco office overlooking the Rincon Center courtyard, curved walkways and surrounding buildings", caption: "A scenic pause at Google SF: the Rincon Center courtyard and the city beyond.", portrait: true } },
+      { h: "5. Google Maps Imagery Grounding for Media Generation", p: [
+        "The imagery-grounding topic brings generative media into the same real-world conversation. Google’s Maps grounding resources describe anchoring media generation in location imagery. The underlying idea is compelling: a real place can become a reference for a creative experience instead of relying only on a model’s imagined version of that location.",
+        "The distinction I would preserve is between source imagery and generated output. Grounding does not make a generated image a documentary photograph, and it does not remove the need to check licensing, attribution, privacy or visual accuracy. A viewer should be able to understand what is a real reference and what has been created or altered.",
+        "All the images in this recap are my supplied event photos and the supplied session-board screenshot, not AI-generated reconstructions. That separation matters to me: the creative possibilities are exciting, but the actual memory of the day deserves to remain actual.",
+      ] },
+      { h: "A Community with Multiple Ways to Build", p: [
+        "The product-session breakout board captured the breadth of the day. It listed Navigation & Routing, Agent Experiences, Building with AI Studio, Earth AI & Analytics, Maps & Immersive Experiences, and Go-To-Market. I have included the supplied screenshot as a snapshot of that program, not as evidence that I attended every breakout.",
+        "What I like about that spread is that it connects engineering to the full product journey. An agent needs a useful task. A location experience needs a clear interface. Analytics needs a question worth answering. And a promising prototype needs a path to becoming something people can actually use.",
+      ], img: { src: mapsBreakouts.url, alt: "Community Day product-session board listing Navigation and Routing, Agent Experiences, Building with AI Studio, Earth AI and Analytics, Maps and Immersive Experiences, and Go-To-Market", caption: "The breakout board: six complementary directions for turning location intelligence into useful experiences." } },
+      { h: "Intuitive Agents Need More Than a Fluent Answer", p: [
+        "The idea I am taking away is simple: an intuitive agent should make a complex task easier to understand, not just hide the complexity behind fluent language. It should ask a useful clarifying question, retrieve the right evidence, explain a recommendation and make the next step clear.",
+        "For real-world workflows, I would pair that experience with explicit boundaries. Keep exploration separate from actions that create commitments. Show when a recommendation relies on changing information. Give people a chance to review consequential decisions. And evaluate what happens when a place cannot be resolved, a route is unavailable or a tool returns an incomplete response.",
+        "Geospatial context makes these questions more concrete. The agent is no longer talking about an abstract world; it is helping someone navigate a real one. That is exactly why grounding, well-defined handoffs and thoughtful user experience belong together.",
+      ] },
+      { h: "The Scenic Moments, and What Comes Next", p: [
+        "The event signage, colorful lounge and courtyard views are part of what made the day memorable. Between the technical themes and the scenery, Google SF offered a wonderful backdrop for thinking about AI that understands more of the world around us.",
+        "Thank you to the Google Maps Platform team and the community for the energy and the opportunity to connect. I left inspired by the intersection of agents, geospatial intelligence and creative development — and by how much opportunity there is to build experiences that feel intuitive while staying grounded.",
+        "Build, Ask, Explore with AI is a great theme. My addition would be: ground it, test it and make it useful. The next generation of agents should not merely sound like they understand the real world. They should help people make better decisions within it.",
+      ], img: { src: mapsExplore.url, alt: "Google Maps Platform Community Day sign reading Build, Ask, Explore with AI beside a pool table at Google SF", caption: "A final snapshot of the day’s invitation: Build, Ask, Explore with AI.", portrait: true } },
+    ],
+  },
   {
     title: "Build with Gemini, Mountain View: Leading Track 2 for Platform Builders",
     img: bwgSession.url,
