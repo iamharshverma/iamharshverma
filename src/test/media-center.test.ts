@@ -8,13 +8,13 @@ describe("Media source organization", () => {
     expect(MEDIA_ARCHIVE_PAGE_SIZE).toBe(6);
     expect(mediaCoverage.slice(0, MEDIA_ARCHIVE_PAGE_SIZE)).toHaveLength(6);
   });
-  it("contains only the 46 entries on the latest live Media page", () => {
-    expect(mediaCoverage).toHaveLength(46);
+  it("contains the 47 sourced Media entries", () => {
+    expect(mediaCoverage).toHaveLength(47);
     expect(new Set(mediaCoverage.map(item => item.title))).toEqual(new Set(media.map(item => item.title)));
     expect(mediaCoverage.some(item => item.title === "Security Without Humans: Designing Systems that Defend Themselves")).toBe(false);
   });
-  it("features the Reputation Intelligence interview first among seven spotlight selections", () => {
-    expect(featuredCoverage).toHaveLength(7);
+  it("preserves the first Reputation interview among eight spotlight selections", () => {
+    expect(featuredCoverage).toHaveLength(8);
     expect(featuredCoverage[0]?.publisher).toBe("Reputation Intelligence");
     expect(featuredCoverage[0]?.url).toBe("https://reputation.substack.com/p/how-companies-using-ai-will-most");
     expect(featuredCoverage.map(item => item.url)).toEqual(media.filter(item => item.featured).map(item => item.href));
@@ -22,10 +22,10 @@ describe("Media source organization", () => {
   it("uses the original uncropped interview artwork for the Media thumbnail", () => {
     expect(featuredCoverage[0]?.image).toBe("/__l5e/assets-v1/98a7b05c-fde9-493d-a9b8-e3115cf22bd9/harsh-verma-reputation-interview-cover.webp");
   });
-  it("assigns all 46 entries to exactly one classified section", () => {
+  it("assigns all 47 entries to exactly one classified section", () => {
     const distributed = mediaCategories.flatMap(category => mediaCoverage.filter(item => item.category === category));
-    expect(distributed).toHaveLength(46);
-    expect(new Set(distributed.map(item => item.id)).size).toBe(46);
+    expect(distributed).toHaveLength(47);
+    expect(new Set(distributed.map(item => item.id)).size).toBe(47);
     expect(distributed.map(item => item.id).sort()).toEqual(mediaCoverage.map(item => item.id).sort());
   });
   it("uses Others Recognized when no source category fits", () => {
@@ -33,10 +33,10 @@ describe("Media source organization", () => {
     if (!source) throw new Error("Missing source");
     expect(classifyMedia({ ...source, group: "Other", cat: "Community feature", outlet: "Community", href: "https://example.com/feature" }).category).toBe("Others Recognized");
   });
-  it("gives each of the 46 entries a distinct thumbnail", () => {
-    expect(new Set(mediaCoverage.map(item => item.image)).size).toBe(46);
+  it("gives each of the 47 entries a distinct thumbnail", () => {
+    expect(new Set(mediaCoverage.map(item => item.image)).size).toBe(47);
   });
-  it("serves all 46 thumbnails from this site's own asset storage", () => {
+  it("serves all 47 thumbnails from this site's own asset storage", () => {
     for (const item of mediaCoverage) {
       expect(item.image, item.title).toMatch(/^\/__l5e\/assets-v1\//);
       expect(item.image, item.title).toMatch(/\.(webp|png|jpe?g)$/);
@@ -45,6 +45,15 @@ describe("Media source organization", () => {
   it("retains every original media URL", () => {
     const urls = new Set(mediaCoverage.flatMap(item => [item.url, ...item.distributions.map(source => source.url)]));
     for (const source of media) expect(urls.has(source.href)).toBe(true);
+  });
+  it("includes the new autonomous AI interview in both spotlight and interviews with its own cover", () => {
+    const url = "https://reputation.substack.com/p/autonomous-ai-agents-more-than-a";
+    const interview = mediaCoverage.find(item => item.url === url);
+    expect(interview?.category).toBe("Interviews & Podcasts");
+    expect(featuredCoverage.filter(item => item.url === url)).toHaveLength(1);
+    const source = media.find(item => item.href === url);
+    expect(interview?.image).toBe(source?.img);
+    expect(interview?.image).not.toBe(mediaCoverage[0]?.image);
   });
   it("provides valid direct YouTube destinations for all six original video links", () => {
     const videos = mediaCoverage.filter(item => item.url?.startsWith("https://youtu.be/"));

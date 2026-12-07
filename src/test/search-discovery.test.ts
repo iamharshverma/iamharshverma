@@ -24,9 +24,9 @@ describe("Public search discovery", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("includes every one of the 46 Media entries exactly once", () => {
-    expect(mediaDetails).toHaveLength(46);
-    expect(new Set(mediaDetails.map(item => item.slug)).size).toBe(46);
+  it("includes every one of the 47 Media entries exactly once", () => {
+    expect(mediaDetails).toHaveLength(47);
+    expect(new Set(mediaDetails.map(item => item.slug)).size).toBe(47);
     for (const item of mediaDetails) {
       expect(urls.filter(url => url === `${SITE_URL}/media/${item.slug}`), item.title).toHaveLength(1);
     }

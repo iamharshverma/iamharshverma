@@ -9,6 +9,7 @@ import citrisAicThumbnail from "@/assets/citris-aic.jpg.asset.json";
 import skydeckAdvisorListingPreview from "@/assets/skydeck_advisor_listing_preview.webp.asset.json";
 import skydeckAdvisorListingFull from "@/assets/skydeck_advisor_listing_full.webp.asset.json";
 import reputationInterviewCover from "@/assets/harsh-verma-reputation-interview-cover.webp.asset.json";
+import autonomousInterviewCover from "@/assets/autonomous-ai-agents-interview.webp.asset.json";
 export type MediaItem = { title: string; img: string; cat: string; group: string; year: number; outlet: string; quote: string; href: string | null; cta: string | null; featured: boolean };
 export const media: MediaItem[] = [
  {
@@ -561,6 +562,18 @@ export const media: MediaItem[] = [
   "href": "https://lifepage.app.link/20180731-0001",
   "cta": "App Interview",
   "featured": false,
+  "group": "Podcasts & Interviews"
+ },
+ {
+  "title": "Autonomous AI Agents: More Than a Technical Security Issue",
+  "img": autonomousInterviewCover.url,
+  "cat": "Written Interview · Part 2 of 2",
+  "year": 2026,
+  "outlet": "Reputation Intelligence",
+  "quote": "Part 2 of Reputation Intelligence’s discussion with Harsh Verma, published December 6, 2026, explores human accountability for autonomous AI agents and four pillars of enterprise risk management: visibility, accountability, prevention and resilience. Harsh shares personal perspectives on governance, oversight and protecting stakeholder trust as autonomy increases.",
+  "href": "https://reputation.substack.com/p/autonomous-ai-agents-more-than-a",
+  "cta": "Read Interview",
+  "featured": true,
   "group": "Podcasts & Interviews"
  }
 ];

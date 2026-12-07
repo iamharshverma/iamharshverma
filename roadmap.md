@@ -1,3 +1,5 @@
+- [ ] Deliver the new autonomous AI interview to GitHub, verify its live spotlight/interview placement, and resubmit the 212-page sitemap to Google Search Console.
+- [x] Add the new Reputation Intelligence “Autonomous AI Agents: More Than a Technical Security Issue” interview to Media’s Featured Spotlight and Interviews & Podcasts, with its original uncropped cover; verified desktop/phone spotlight, popup, original link and detail page. Refreshed sitemap/AI discovery to 212 canonical pages; not pushed to GitHub.
 - [x] Delivered all saved changes to GitHub; verified the live 211-URL sitemap with 46 Media entries and typed Person profiles on Home/About; Google downloaded it with zero errors or warnings.
 - [ ] Start Profile pages “Validate fix” — blocked: requires the owner’s signed-in Google report; the Search Console API has no report-validation action.
 - [x] Optimize the homepage for “Harsh Verma” with concise name-first metadata and include all 46 Media entries in the sitemap; verified the rendered homepage, all 211 public pages, 46 self-canonical Media details and 234 passing tests, without changing the homepage design or pushing to GitHub.

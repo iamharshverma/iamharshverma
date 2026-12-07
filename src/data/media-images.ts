@@ -1,5 +1,6 @@
 import cover2 from "@/assets/media-cover-2.webp.asset.json";
 import reputationInterviewCover from "@/assets/harsh-verma-reputation-interview-cover.webp.asset.json";
+import autonomousInterviewCover from "@/assets/autonomous-ai-agents-interview.webp.asset.json";
 import cover4 from "@/assets/media-cover-4.webp.asset.json";
 import cover5 from "@/assets/media-cover-5.webp.asset.json";
 import cover11 from "@/assets/media-cover-11.webp.asset.json";
@@ -67,6 +68,7 @@ export const mediaImages = new Map<string, string>([
   ["https://youtu.be/iZkx6Ewq6wU?si=eYUUPFW4AKpR36a6", cover42.url],
   ["https://youtu.be/1DxjMiOe580?si=aI9Xlf9Z3oyUop6n", cover43.url],
   ["https://reputation.substack.com/p/how-companies-using-ai-will-most", reputationInterviewCover.url],
+  ["https://reputation.substack.com/p/autonomous-ai-agents-more-than-a", autonomousInterviewCover.url],
   ["https://www.bcs.org/membership-and-registrations/our-members/harsh-verma-fbcs", thumbnail03.url],
   ["https://xraised.com/videos/ai-engineering-beyond-code/", thumbnail05.url],
   ["https://timebusinessnews.com/harsh-verma-ifgict/", thumbnail08.url],
