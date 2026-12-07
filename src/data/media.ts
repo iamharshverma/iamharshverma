@@ -10,10 +10,11 @@ import skydeckAdvisorListingPreview from "@/assets/skydeck_advisor_listing_previ
 import skydeckAdvisorListingFull from "@/assets/skydeck_advisor_listing_full.webp.asset.json";
 import reputationInterviewCover from "@/assets/harsh-verma-reputation-interview-cover.webp.asset.json";
 import autonomousInterviewCover from "@/assets/autonomous-ai-agents-interview.webp.asset.json";
-export type MediaItem = { title: string; img: string; cat: string; group: string; year: number; outlet: string; quote: string; href: string | null; cta: string | null; featured: boolean };
+export type MediaItem = { title: string; img: string; cat: string; group: string; year: number; date?: string; outlet: string; quote: string; href: string | null; cta: string | null; featured: boolean };
 export const media: MediaItem[] = [
  {
   "title": "Reputation Intelligence: How Companies Using AI Will Most Stand Out as Trustworthy and Respected",
+  "date": "2026-12-03T16:01:58+00:00",
   "img": reputationInterviewCover.url,
   "cat": "Written Interview",
   "year": 2026,
@@ -74,6 +75,7 @@ export const media: MediaItem[] = [
  },
  {
   "title": "Business Insider: Principal Software Engineer Harsh Verma Named a 2026 NVTC Cyber50 Executive Honoree",
+  "date": "2026-10-28T17:19:44Z",
   "img": "https://www.harshverma.me/images/media/business_insider_badge.svg",
   "cat": "Tier 1 Press",
   "year": 2026,
@@ -86,6 +88,7 @@ export const media: MediaItem[] = [
  },
  {
   "title": "Business Insider: Harsh Verma Receives 2026 Global Recognition Award for Enterprise AI Advances",
+  "date": "2026-04-01T17:25:07Z",
   "img": "https://www.harshverma.me/images/media/business_insider_badge.svg",
   "cat": "Tier 1 Press",
   "year": 2026,
@@ -218,6 +221,7 @@ export const media: MediaItem[] = [
  },
  {
   "title": "Influencer Magazine UK: Harsh Verma — A Double Triumph in AI and Cybersecurity Innovation",
+  "date": "2026-07-13T16:44:27+00:00",
   "img": "https://www.harshverma.me/images/media/influencer_uk_badge.svg",
   "cat": "Magazine Feature",
   "year": 2026,
@@ -362,6 +366,7 @@ export const media: MediaItem[] = [
  },
  {
   "title": "Influencer Magazine UK: The AI Production Gap — Why Models Fail in the Real World",
+  "date": "2026-07-24T14:04:30+00:00",
   "img": "https://www.harshverma.me/images/media/influencer_uk_badge.svg",
   "cat": "Technical Editorial",
   "year": 2026,
@@ -434,6 +439,7 @@ export const media: MediaItem[] = [
  },
  {
   "title": "Influencer Magazine UK: Harsh Verma Named to Forttuna Global 100 — THE POWER LIST 2026",
+  "date": "2026-08-26T16:46:24+00:00",
   "img": "https://www.harshverma.me/images/media/influencer_uk_badge.svg",
   "cat": "Cover Feature",
   "year": 2026,
@@ -566,6 +572,7 @@ export const media: MediaItem[] = [
  },
  {
   "title": "Autonomous AI Agents: More Than a Technical Security Issue",
+  "date": "2026-12-07T00:01:03+00:00",
   "img": autonomousInterviewCover.url,
   "cat": "Written Interview · Part 2 of 2",
   "year": 2026,

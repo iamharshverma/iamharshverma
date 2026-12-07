@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { media } from "@/data/media";
-import { classifyMedia, filterCoverage, groupCoverage, mediaCoverage, mediaImpact, featuredCoverage, mediaCategories, MEDIA_ARCHIVE_PAGE_SIZE } from "@/data/media-center";
+import { classifyMedia, filterCoverage, groupCoverage, mediaCoverage, mediaImpact, featuredCoverage, mediaCategories, sortCoverage, MEDIA_ARCHIVE_PAGE_SIZE } from "@/data/media-center";
 import { mediaEnquirySchema, interviewFormats } from "@/lib/media-enquiry";
 
 describe("Media source organization", () => {
@@ -13,14 +13,19 @@ describe("Media source organization", () => {
     expect(new Set(mediaCoverage.map(item => item.title))).toEqual(new Set(media.map(item => item.title)));
     expect(mediaCoverage.some(item => item.title === "Security Without Humans: Designing Systems that Defend Themselves")).toBe(false);
   });
-  it("preserves the first Reputation interview among eight spotlight selections", () => {
+  it("orders all eight spotlight selections newest first", () => {
     expect(featuredCoverage).toHaveLength(8);
     expect(featuredCoverage[0]?.publisher).toBe("Reputation Intelligence");
-    expect(featuredCoverage[0]?.url).toBe("https://reputation.substack.com/p/how-companies-using-ai-will-most");
-    expect(featuredCoverage.map(item => item.url)).toEqual(media.filter(item => item.featured).map(item => item.href));
+    expect(featuredCoverage.slice(0, 4).map(item => item.url)).toEqual([
+      "https://reputation.substack.com/p/autonomous-ai-agents-more-than-a",
+      "https://reputation.substack.com/p/how-companies-using-ai-will-most",
+      "https://markets.businessinsider.com/news/stocks/principal-software-engineer-harsh-verma-named-a-2026-nvtc-cyber50-executive-honoree-1036677809",
+      "https://markets.businessinsider.com/news/stocks/harsh-verma-receives-a-2026-global-recognition-award-for-measurable-advances-in-enterprise-ai-and-cybersecurity-1035986499",
+    ]);
+    expect(featuredCoverage.map(item => item.url).sort()).toEqual(media.filter(item => item.featured).map(item => item.href).sort());
   });
   it("uses the original uncropped interview artwork for the Media thumbnail", () => {
-    expect(featuredCoverage[0]?.image).toBe("/__l5e/assets-v1/98a7b05c-fde9-493d-a9b8-e3115cf22bd9/harsh-verma-reputation-interview-cover.webp");
+    expect(featuredCoverage.find(item => item.url === "https://reputation.substack.com/p/how-companies-using-ai-will-most")?.image).toBe("/__l5e/assets-v1/98a7b05c-fde9-493d-a9b8-e3115cf22bd9/harsh-verma-reputation-interview-cover.webp");
   });
   it("assigns all 47 entries to exactly one classified section", () => {
     const distributed = mediaCategories.flatMap(category => mediaCoverage.filter(item => item.category === category));
@@ -100,6 +105,27 @@ describe("Media source organization", () => {
   it("sorts the archive oldest first", () => {
     const result = filterCoverage(mediaCoverage, { query: "", category: "", topic: "", year: "", sort: "oldest" });
     expect(result[0]?.year).toBe(2018);
+  });
+  it("orders commentary by confirmed publication time while preserving undated ties", () => {
+    const records = mediaCoverage.filter(item => item.category === "Editorial & Commentary");
+    const result = sortCoverage(records);
+    expect(result.slice(0, 3).map(item => item.date)).toEqual([
+      "2026-08-26T16:46:24+00:00", "2026-07-24T14:04:30+00:00", "2026-07-13T16:44:27+00:00",
+    ]);
+    expect(result.filter(item => item.date === "2026").map(item => item.id)).toEqual(records.filter(item => item.date === "2026").map(item => item.id));
+    expect(records).toEqual(mediaCoverage.filter(item => item.category === "Editorial & Commentary"));
+  });
+  it("falls back to year for malformed dates and reverses dated ordering for oldest first", () => {
+    const source = mediaCoverage[0];
+    if (!source) throw new Error("Empty archive");
+    const records = [
+      { ...source, id: "unknown", date: "invalid", year: 2026 },
+      { ...source, id: "december", date: "2026-12-06", year: 2026 },
+      { ...source, id: "july", date: "2026-07-13", year: 2026 },
+      { ...source, id: "older", date: "2025", year: 2025 },
+    ];
+    expect(sortCoverage(records).map(item => item.id)).toEqual(["december", "july", "unknown", "older"]);
+    expect(sortCoverage(records, "oldest").map(item => item.id)).toEqual(["older", "unknown", "july", "december"]);
   });
 });
 

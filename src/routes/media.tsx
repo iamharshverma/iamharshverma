@@ -8,7 +8,7 @@ import { LogoTile } from "@/components/site/Interactive";
 import { MediaCoverageCard } from "@/components/site/MediaCoverageCard";
 import { MediaInquiry } from "@/components/site/MediaInquiry";
 import { MediaSpotlight } from "@/components/site/MediaSpotlight";
-import { mediaCategories, mediaCoverage, mediaImpact, mediaYears, filterCoverage, MEDIA_ARCHIVE_PAGE_SIZE, type MediaCategory } from "@/data/media-center";
+import { mediaCategories, mediaCoverage, mediaImpact, mediaYears, filterCoverage, sortCoverage, MEDIA_ARCHIVE_PAGE_SIZE, type MediaCategory } from "@/data/media-center";
 import { pressLogos } from "@/data/collaborate";
 import { mediaKit } from "@/data/press-kit";
 
@@ -67,7 +67,8 @@ function MediaPage() {
     <section className="py-10" aria-label="Publication platforms"><p className="eyebrow text-center">As seen on</p><div className="mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"><div className="flex w-max animate-marquee gap-4">{[...pressLogos, ...pressLogos].map((b, i) => <LogoTile key={i} src={b.logo} name={b.name} />)}</div></div></section>
     <MediaSpotlight />
     {sections.map((section, index) => {
-      const selected = mediaCoverage.filter(item => item.category === section.category);
+      const categoryItems = mediaCoverage.filter(item => item.category === section.category);
+      const selected = section.id === "commentary" ? sortCoverage(categoryItems) : categoryItems;
       if (!selected.length) return null;
       return <section id={section.id} key={section.id} className={`scroll-mt-28 border-b border-border py-14 md:py-20 ${index === 1 ? "bg-card/40" : ""}`}><div className="mx-auto max-w-6xl px-6"><Reveal><div className="flex flex-wrap items-end justify-between gap-5"><div className="min-w-0"><p className="eyebrow">0{index + 2} / {section.short}</p><h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">{section.title}</h2></div><Button size="sm" variant="outline" onClick={() => openArchive(section.category)}>Explore all<ArrowDown /></Button></div><p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{section.description}</p>{section.id === "institutions" && <p className="mt-3 text-xs text-muted-foreground">Profiles and listings describe professional relationships, not institutional endorsements.</p>}{section.id === "announcements" && <p className="mt-3 text-xs text-muted-foreground">Newswire distributions are announcements, not independent editorial reporting.</p>}</Reveal><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{selected.map(item => <MediaCoverageCard key={item.id} item={item} />)}</div>{!selected.length && <p className="mt-6 text-muted-foreground">No verified appearances are available in this category.</p>}{section.id === "recognition-coverage" && <Button asChild variant="link" className="mt-6 h-auto max-w-full whitespace-normal p-0 text-left"><Link to="/recognition">Explore Awards & Professional Recognition<ArrowUpRight /></Link></Button>}</div></section>;
     })}

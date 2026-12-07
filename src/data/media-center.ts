@@ -35,7 +35,7 @@ function sourceImage(item: MediaItem): string {
 
 const legacyCoverage: Coverage[] = media.map((item, index) => ({
   id: `media-${index}`, title: item.title, publisher: item.outlet, year: item.year,
-  date: `${item.year}`, ...classifyMedia(item), topic: /security|cyber|identity|defen/i.test(item.title) ? "Cybersecurity & AI Security" : /career|engineer|leadership/i.test(item.title) ? "Engineering & Leadership" : "Artificial Intelligence & Agentic Systems",
+  date: item.date ?? `${item.year}`, ...classifyMedia(item), topic: /security|cyber|identity|defen/i.test(item.title) ? "Cybersecurity & AI Security" : /career|engineer|leadership/i.test(item.title) ? "Engineering & Leadership" : "Artificial Intelligence & Agentic Systems",
   summary: item.quote, image: sourceImage(item), url: item.href,
   action: item.cta ?? "View original source", distributions: [],
   video: item.href ? mediaVideos.get(item.href) ?? null : null,
@@ -61,13 +61,21 @@ export function groupCoverage(records: readonly Coverage[]): Coverage[] {
 
 // The live /media archive is the source of truth: do not automatically add Insights articles here.
 export const mediaCoverage = groupCoverage(legacyCoverage);
-export const featuredCoverage = media.filter(item => item.featured).flatMap(source => mediaCoverage.filter(item => item.url === source.href));
+export const featuredCoverage = sortCoverage(media.filter(item => item.featured).flatMap(source => mediaCoverage.filter(item => item.url === source.href)));
 export const mediaYears = [...new Set(mediaCoverage.map(item => item.year))].sort((a, b) => b - a);
+
+// Source-confirmed dates precede year-only records within a year; unknown dates retain their relative order.
+export function sortCoverage(records: readonly Coverage[], sort = "newest"): Coverage[] {
+  const timestamp = (item: Coverage) => {
+    const parsed = item.date.length > 4 ? Date.parse(item.date) : NaN;
+    return Number.isFinite(parsed) ? parsed : Date.UTC(item.year, 0, 1);
+  };
+  return [...records].sort((a, b) => sort === "title" ? a.title.localeCompare(b.title) : (sort === "oldest" ? 1 : -1) * (a.year - b.year || timestamp(a) - timestamp(b)));
+}
 
 export function filterCoverage(records: readonly Coverage[], options: { query: string; category: string; year: string; topic: string; sort: string }) {
   const query = options.query.trim().toLowerCase();
-  return records.filter(item => (!options.category || item.category === options.category) && (!options.year || `${item.year}` === options.year) && (!options.topic || item.topic === options.topic) && `${item.title} ${item.publisher} ${item.topic} ${item.summary}`.toLowerCase().includes(query))
-    .sort((a, b) => options.sort === "title" ? a.title.localeCompare(b.title) : (options.sort === "oldest" ? 1 : -1) * (a.year - b.year || (Date.parse(a.date) - Date.parse(b.date))));
+  return sortCoverage(records.filter(item => (!options.category || item.category === options.category) && (!options.year || `${item.year}` === options.year) && (!options.topic || item.topic === options.topic) && `${item.title} ${item.publisher} ${item.topic} ${item.summary}`.toLowerCase().includes(query)), options.sort);
 }
 
 export const mediaImpact = [{ v: 46, s: "+", l: "Media features", d: 0 }, { v: 3.75, s: "B+", l: "Reported syndicated reach", d: 2 }, { v: 14, s: "+", l: "Podcasts & keynotes", d: 0 }, { v: 100, s: "M+", l: "Reported global reach", d: 0 }];
