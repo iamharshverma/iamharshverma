@@ -21,8 +21,8 @@ describe("Authority platform rules", () => {
   it("provides a 250-word extended biography", () =>
     expect(professionalIdentity.biographies.extended.trim().split(/\s+/)).toHaveLength(250));
   it("retains the owner-provided research figures with distinct patent status", () => {
-    expect(ownerReportedMetrics.map((m) => m.value)).toEqual([12, 27, 6, 45]);
-    expect(ownerReportedMetrics.find((m) => m.value === 6)?.label).toBe(
+    expect(ownerReportedMetrics.map((m) => m.value)).toEqual([12, 27, 7, 45]);
+    expect(ownerReportedMetrics.find((m) => m.value === 7)?.label).toBe(
       "Granted & pending patents",
     );
   });

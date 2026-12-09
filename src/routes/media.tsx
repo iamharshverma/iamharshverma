@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Download, Mic2, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowDown, ArrowUpDown, ArrowUpRight, Download, Mic2, Search, SlidersHorizontal } from "lucide-react";
 import { canonical, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Reveal, PageHero, Counter } from "@/components/site/Reveal";
@@ -43,6 +43,7 @@ function MediaPage() {
   const [sort, setSort] = useState("newest");
   const [visible, setVisible] = useState(MEDIA_ARCHIVE_PAGE_SIZE);
   const [inquiry, setInquiry] = useState(false);
+  const [sectionSort, setSectionSort] = useState<Record<string, "newest" | "oldest">>({});
   const list = useMemo(() => filterCoverage(mediaCoverage, { query, category, year, topic, sort }), [query, category, year, topic, sort]);
   const topics = useMemo(() => [...new Set(mediaCoverage.map(item => item.topic))].sort(), []);
   useEffect(() => { setVisible(MEDIA_ARCHIVE_PAGE_SIZE); }, [query, category, year, topic, sort]);
@@ -68,9 +69,11 @@ function MediaPage() {
     <MediaSpotlight />
     {sections.map((section, index) => {
       const categoryItems = mediaCoverage.filter(item => item.category === section.category);
-      const selected = section.id === "commentary" ? sortCoverage(categoryItems) : categoryItems;
+      const order = sectionSort[section.id];
+      const selected = order ? sortCoverage(categoryItems, order) : section.id === "commentary" ? sortCoverage(categoryItems) : categoryItems;
+      const nextOrder = order === "newest" ? "oldest" : "newest";
       if (!selected.length) return null;
-      return <section id={section.id} key={section.id} className={`scroll-mt-28 border-b border-border py-14 md:py-20 ${index === 1 ? "bg-card/40" : ""}`}><div className="mx-auto max-w-6xl px-6"><Reveal><div className="flex flex-wrap items-end justify-between gap-5"><div className="min-w-0"><p className="eyebrow">0{index + 2} / {section.short}</p><h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">{section.title}</h2></div><Button size="sm" variant="outline" onClick={() => openArchive(section.category)}>Explore all<ArrowDown /></Button></div><p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{section.description}</p>{section.id === "institutions" && <p className="mt-3 text-xs text-muted-foreground">Profiles and listings describe professional relationships, not institutional endorsements.</p>}{section.id === "announcements" && <p className="mt-3 text-xs text-muted-foreground">Newswire distributions are announcements, not independent editorial reporting.</p>}</Reveal><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{selected.map(item => <MediaCoverageCard key={item.id} item={item} />)}</div>{!selected.length && <p className="mt-6 text-muted-foreground">No verified appearances are available in this category.</p>}{section.id === "recognition-coverage" && <Button asChild variant="link" className="mt-6 h-auto max-w-full whitespace-normal p-0 text-left"><Link to="/recognition">Explore Awards & Professional Recognition<ArrowUpRight /></Link></Button>}</div></section>;
+      return <section id={section.id} key={section.id} className={`scroll-mt-28 border-b border-border py-14 md:py-20 ${index === 1 ? "bg-card/40" : ""}`}><div className="mx-auto max-w-6xl px-6"><Reveal><div className="flex flex-wrap items-end justify-between gap-5"><div className="min-w-0"><p className="eyebrow">0{index + 2} / {section.short}</p><h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">{section.title}</h2></div><div className="flex flex-wrap gap-2"><Button size="sm" variant="ghost" aria-label={`Sort ${section.title} by date, ${nextOrder} first`} onClick={() => setSectionSort(current => ({ ...current, [section.id]: nextOrder }))}><ArrowUpDown />{order === "newest" ? "Newest first" : order === "oldest" ? "Oldest first" : "Sort by date"}</Button><Button size="sm" variant="outline" onClick={() => openArchive(section.category)}>Explore all<ArrowDown /></Button></div></div><p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{section.description}</p>{section.id === "institutions" && <p className="mt-3 text-xs text-muted-foreground">Profiles and listings describe professional relationships, not institutional endorsements.</p>}{section.id === "announcements" && <p className="mt-3 text-xs text-muted-foreground">Newswire distributions are announcements, not independent editorial reporting.</p>}</Reveal><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{selected.map(item => <MediaCoverageCard key={item.id} item={item} />)}</div>{!selected.length && <p className="mt-6 text-muted-foreground">No verified appearances are available in this category.</p>}{section.id === "recognition-coverage" && <Button asChild variant="link" className="mt-6 h-auto max-w-full whitespace-normal p-0 text-left"><Link to="/recognition">Explore Awards & Professional Recognition<ArrowUpRight /></Link></Button>}</div></section>;
     })}
     <section id="media-archive" className="scroll-mt-28 py-16 md:py-20"><div className="mx-auto max-w-6xl px-6"><Reveal><p className="eyebrow">The complete archive</p><h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">Explore All Media Coverage</h2></Reveal>
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Coverage category"><Button size="sm" variant={!category ? "default" : "outline"} aria-pressed={!category} onClick={() => setCategory("")}>All</Button>{mediaCategories.map(value => <Button key={value} size="sm" variant={category === value ? "default" : "outline"} aria-pressed={category === value} className="h-auto whitespace-normal py-2" onClick={() => setCategory(value)}>{value}</Button>)}</div>

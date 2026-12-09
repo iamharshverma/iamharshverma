@@ -1,3 +1,5 @@
+- [x] Push newest-first Featured Spotlight and Articles ordering to iamharshverma/iamharshverma (22f7452); retained all 795 files and verified live server-rendered order, carousel, desktop/phone fit and no page errors.
+- [ ] Request indexing for the Google Maps Community Day blog — blocked: Google reports “Discovered - currently not indexed”; the browser requires Google sign-in and the Search Console API cannot request indexing. Owner must use URL Inspection → Request indexing; appearance or ranking for the event phrase is not guaranteed.
 - [x] Published the Google Maps event blog, six photos and LinkedIn draft to GitHub (b4ec042); verified live Insights navigation, photos, metadata and desktop/phone fit. Google accepted/downloaded the 213-page sitemap with zero errors/warnings; URL Inspection reports the new blog unknown to Google. Individual Request indexing requires the owner's signed-in Search Console; indexing is not guaranteed.
 - [x] Created a photo-led Google Maps Platform Community Day recap with all five supplied topics, six uncropped images, personal engineering reflections and source links; saved LinkedIn-ready/short social captions in Files. Verified Insights navigation, all six images, metadata and desktop/phone fit; 235 tests pass and discovery contains 213 canonical pages. No GitHub push requested or performed.
 - [x] Delivered the new autonomous AI interview to GitHub (8dcfa62); verified live spotlight, interview popup, original link, cover and detail page on desktop/phone. Google accepted and downloaded the resubmitted 212-page sitemap with zero errors/warnings.
@@ -325,3 +327,6 @@
 - [x] Deliver all search updates and top-of-article source links to GitHub; verified every repository file matches.
 - [x] Update the Reputation Intelligence Media thumbnail with the original uncropped artwork, add it as the first of seven Featured Spotlight stories, verify both views and push all changes to iamharshverma/iamharshverma.
 - [x] Deliver full-thumbnail display and validated Pages image-byte repair to GitHub; deployment succeeded and live Media has no broken images (1200×744 featured thumbnail).
+
+- [x] Patents count shows 7+ everywhere (homepage, About, FAQ, assistant)
+- [x] Patent count lives in one shared value

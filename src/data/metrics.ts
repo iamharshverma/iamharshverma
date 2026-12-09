@@ -76,6 +76,10 @@ export const ownerReportedSpeakingMetrics = [
   { v: 6, suffix: "+", l: "Panels" },
 ] as const;
 /** Owner requested retaining these existing figures on November 21, 2026; no independent audit is implied. */
+/** Single source for the patent count; every page, FAQ and the assistant read it from here. */
+export const patentCount = { value: 7, suffix: "+" } as const;
+export const patentCountText = `${patentCount.value}${patentCount.suffix}`;
+
 export const ownerReportedMetrics = [
   {
     value: 12,
@@ -92,10 +96,10 @@ export const ownerReportedMetrics = [
     verification: "owner-provided",
   },
   {
-    value: 6,
-    suffix: "",
+    value: patentCount.value,
+    suffix: patentCount.suffix,
     label: "Granted & pending patents",
-    source: "Owner-provided portfolio: 2 granted, 4 pending",
+    source: `Owner-provided portfolio: ${patentCountText} granted and pending`,
     verification: "owner-provided",
   },
   {

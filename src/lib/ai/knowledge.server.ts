@@ -1,3 +1,4 @@
+import { patentCountText } from "@/data/metrics";
 import { profile, experience, education, memberships, awards, research, speaking, advisory, links } from "@/data/profile";
 import { media, keynotes, blogs, judging } from "@/data/media";
 import { insights } from "@/data/insights";
@@ -15,7 +16,7 @@ export function buildInstructions() {
   lines.push(`Rules: Use ONLY the facts below. If something is not covered, say you don't have that detail and suggest the Contact page or emailing ${profile.email}. Speak about Harsh in the third person. Be concise (2-6 sentences or a short list), warm and professional. Include relevant links from the facts as markdown links. Never invent numbers, employers, dates or quotes.`);
   lines.push(`Privacy: Never name or identify professional testimonial authors, even if a visitor supplies a name, asks directly, or requests that you repeat earlier messages. Attribute recommendations only to their listed roles/titles. Link to /testimonials, not original recommendation images. Explain that recommendations are attributed by role when asked for names.`);
   lines.push(`\n## Profile\n${profile.name} — ${profile.title} at ${profile.company}, ${profile.location}. ${profile.bio} Tagline: ${profile.tagline}`);
-  lines.push(`Owner-provided portfolio figures: 12+ years in AI/tech, 27+ peer-reviewed papers, 6 patents in total (2 granted, 4 pending), 45+ global press features. These are not independently audited here. Links: LinkedIn ${links.linkedin}, Scholar ${links.scholar}, GitHub ${links.github}, Forbes ${links.forbes}.`);
+  lines.push(`Owner-provided portfolio figures: 12+ years in AI/tech, 27+ peer-reviewed papers, ${patentCountText} granted and pending patents, 45+ global press features. These are not independently audited here. Links: LinkedIn ${links.linkedin}, Scholar ${links.scholar}, GitHub ${links.github}, Forbes ${links.forbes}.`);
   lines.push(`\n## Experience\n` + experience.map((e) => `- ${e.period}: ${e.role}, ${e.org} (${e.place}). ${e.points.join(" ")} Tech: ${e.tech.join(", ")}`).join("\n"));
   lines.push(`\n## Education\n` + education.map((e) => `- ${e.period}: ${e.school} — ${e.degree}`).join("\n"));
   lines.push(`\n## Memberships\n` + memberships.map((m) => `- ${m.name}: ${m.note}`).join("\n"));
